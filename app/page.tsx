@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Market, Profile, Result, StreamEvent } from "@/lib/contract";
 import { breakEven, daysFor, isOn } from "@/lib/math";
 import { Tabs } from "@base-ui/react/tabs";
+import { uploadInventory } from "@/lib/upload";
 import saved from "@/data/saved.json";
 import { Logo, Stall } from "./brand";
 import { MarketDetail, STATUS, usd } from "./market-detail";
@@ -18,7 +19,7 @@ type Form = typeof START;
 
 type Item = { id: number; name: string; price: string; cost: string };
 const FIRST: Item = { id: 1, name: "Packaged cookies", price: "5", cost: "1.75" };
-const MAX_ITEMS = 8;
+const MAX_ITEMS = 12;
 const average = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
 const numbers = (m: Market, p: Profile) => breakEven(m.costs.filter((c) => isOn(c, p)), daysFor(m), p);
@@ -27,6 +28,9 @@ const boothPrice = (m: Market) => m.costs.find((c) => c.kind === "booth")?.amoun
 export default function Home() {
   const [form, setForm] = useState<Form>(START);
   const [items, setItems] = useState<Item[]>([FIRST]);
+  const [reading, setReading] = useState("");
+  const [uploadNote, setUploadNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const picker = useRef<HTMLInputElement>(null);
   const [steps, setSteps] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -49,6 +53,25 @@ export default function Home() {
   const edit = (id: number, k: "name" | "price" | "cost") => (e: React.ChangeEvent<HTMLInputElement>) =>
     setItems(items.map((i) => (i.id === id ? { ...i, [k]: e.target.value } : i)));
   const addItem = () => setItems([...items, { id: Math.max(...items.map((i) => i.id)) + 1, name: "", price: "", cost: "" }]);
+  async function upload(file: File) {
+    setReading(file.name);
+    setUploadNote(null);
+    try {
+      const found = (await uploadInventory(file)).items;
+      if (!found.length) throw new Error("We found no products in this file. Type them in the table.");
+      const used = found.slice(0, MAX_ITEMS);
+      setItems(used.map((p, i) => ({ id: i + 1, name: p.name.slice(0, 60), price: p.price?.toString() ?? "", cost: p.cost?.toString() ?? "" })));
+      const gaps = used.filter((p) => p.price === null || p.cost === null).length;
+      setUploadNote({
+        ok: true,
+        text: `${used.length} ${used.length === 1 ? "product" : "products"} read from ${file.name}${found.length > used.length ? ` (the first ${MAX_ITEMS} of ${found.length})` : ""}. ${gaps ? `Fill in the missing numbers for ${gaps}.` : "Check the numbers."}`,
+      });
+    } catch (e) {
+      setUploadNote({ ok: false, text: e instanceof Error ? e.message : "Could not read this file." });
+    } finally {
+      setReading("");
+    }
+  }
   const show = (result: Result) => {
     setView({ result, profile: profile(), key: Date.now() });
     window.scrollTo({ top: 0 });
@@ -181,6 +204,7 @@ export default function Home() {
                 <span className="px-3 py-1.5">Price</span>
                 <span className="py-1.5 pl-3">Cost to make</span>
               </div>
+              <div className={`max-h-[196px] overflow-y-auto transition-opacity ${reading ? "opacity-40" : ""}`} inert={!!reading}>
               {items.map((it, i) => (
                 <div key={it.id} className="grid grid-cols-[1fr_76px_92px_44px] border-t border-line sm:grid-cols-[1fr_110px_130px_48px]">
                   <input required autoFocus={i > 0 && !it.name} maxLength={60} aria-label={`Product ${i + 1}`} placeholder="Product name" className="cell" value={it.name} onChange={edit(it.id, "name")} />
@@ -195,13 +219,33 @@ export default function Home() {
                   )}
                 </div>
               ))}
-              {items.length < MAX_ITEMS && (
-                <button type="button" onClick={addItem} className="flex h-12 w-full items-center gap-2 border-t border-line px-3.5 font-semibold text-deep hover:bg-linen focus-visible:-outline-offset-3">
+              </div>
+              <div className="flex flex-wrap border-t border-line">
+                <button type="button" onClick={addItem} disabled={!!reading || items.length >= MAX_ITEMS} className="flex h-12 flex-1 items-center gap-2 whitespace-nowrap px-3.5 font-semibold text-deep hover:bg-linen disabled:opacity-50 focus-visible:-outline-offset-3">
                   <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-2" aria-hidden><path d="M8 2v12M2 8h12" /></svg>
                   Add a product
                 </button>
-              )}
+                <button type="button" onClick={() => picker.current?.click()} disabled={!!reading || busy} className="flex h-12 flex-1 items-center gap-2 whitespace-nowrap border-l border-line px-3.5 font-semibold text-deep hover:bg-linen disabled:opacity-60 focus-visible:-outline-offset-3">
+                  <svg viewBox="0 0 16 16" className="size-4 shrink-0 fill-none stroke-current stroke-2" aria-hidden><path d="M8 11V2M4.500 5.500 8 2l3.500 3.500M2 10v4h12v-4" /></svg>
+                  {reading ? "Reading prices…" : "Upload price list"}
+                </button>
+                <input
+                  ref={picker}
+                  type="file"
+                  aria-label="Price list file"
+                  accept=".csv,.tsv,.txt,.pdf,image/jpeg,image/png,image/webp"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = ""; // Let the owner choose the same file again.
+                    if (file) upload(file);
+                  }}
+                />
+              </div>
             </div>
+            <p aria-live="polite" className={`mt-1.5 text-[15px] ${uploadNote && !uploadNote.ok ? "font-semibold text-loss" : "text-soft"}`}>
+              {uploadNote?.text ?? "Upload a CSV, a PDF or a photo of your price list, and we fill in the table."}
+            </p>
           </fieldset>
           <Field span="col-span-6 sm:col-span-2" label="Budget, $"><input required type="number" min="0" className="field" value={form.budget} onChange={set("budget")} /></Field>
           <label className="col-span-6 flex h-12 items-center gap-3 self-end sm:col-span-4 sm:pl-2">
@@ -209,7 +253,7 @@ export default function Home() {
             I already have an NYC food permit
           </label>
           <div className="col-span-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <button disabled={busy} className="btn btn-main min-w-44 text-lg">{busy ? "Finding markets…" : "Find markets"}</button>
+            <button disabled={busy || !!reading} className="btn btn-main min-w-44 text-lg">{busy ? "Finding markets…" : "Find markets"}</button>
             <button type="button" disabled={busy} onClick={() => showSaved("")} className="link min-h-11">
               Show saved results
             </button>

@@ -67,6 +67,17 @@ export const Draft = z.object({
 });
 export type Draft = z.infer<typeof Draft>;
 
+export const Inventory = z.object({
+  items: z.array(
+    z.object({
+      name: z.string(),
+      price: z.number().nullable().describe("Selling price for one unit in US dollars, or null if not shown"),
+      cost: z.number().nullable().describe("Cost to make one unit in US dollars, or null if not shown"),
+    }),
+  ),
+});
+export type Inventory = z.infer<typeof Inventory>;
+
 export type Cite = { quote: string; url: string };
 export type Cost = {
   label: string;

@@ -6,6 +6,7 @@ Built at the Claude Community x Tavily Build Day, New York, December 12, 2026. T
 
 ## How it works
 
+0. The owner types products, or uploads a price list. Claude reads a CSV, PDF or photo into the table.
 1. Tavily searches the open web and a short list of NYC market organizers.
 2. The app reads the organizer pages, and the application forms and price sheets that they link to.
 3. Claude turns the pages into costs, rules, outdated prices and open questions. Each has an exact quote.
