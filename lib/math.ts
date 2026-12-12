@@ -18,9 +18,9 @@ export const isOn = (c: Cost, p: Pick<Profile, "hasFoodPermit">) =>
 /** Break-even = fixed costs / (price - unit cost). Claude never does this math. */
 export function breakEven(costs: Cost[], days: number, p: Pick<Profile, "price" | "unitCost" | "budget">): Numbers {
   const cash = costs.reduce((sum, c) => sum + costTotal(c, days), 0);
-  // Work in cents, so that 85 / 3.25 does not pick up a floating-point remainder.
-  const margin = Math.round(p.price * 100) - Math.round(p.unitCost * 100);
-  const units = margin > 0 ? Math.ceil(Math.round(cash * 100) / margin) : null;
+  const margin = p.price - p.unitCost;
+  // The small offset stops a floating-point remainder from adding one extra unit.
+  const units = margin > 0.0001 ? Math.ceil(cash / margin - 1e-6) : null;
   return {
     days,
     cash,

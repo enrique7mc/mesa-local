@@ -14,9 +14,9 @@ export const usd = (n: number) =>
 
 export const STATUS = { open: "Taking applications", closed: "Closed for now", unknown: "Ask if it is open" };
 
-type Props = { m: Market; profile: Profile; sales: number; onSales: (n: number) => void };
+type Props = { m: Market; profile: Profile; mix: number; sales: number; onSales: (n: number) => void };
 
-export function MarketDetail({ m, profile, sales, onSales }: Props) {
+export function MarketDetail({ m, profile, mix, sales, onSales }: Props) {
   const [tab, setTab] = useState("cost");
   const tabs = [
     ["cost", "Cost"],
@@ -26,7 +26,7 @@ export function MarketDetail({ m, profile, sales, onSales }: Props) {
   ];
   return (
     <div>
-      <h3 className="text-3xl font-extrabold leading-tight">{m.name}</h3>
+      <h3 className="text-[28px] font-bold leading-[1.1] tracking-tight">{m.name}</h3>
       <p className="mt-1 text-soft">
         <strong className="text-ink">{STATUS[m.status]}.</strong> {m.location}. {m.schedule}
       </p>
@@ -40,7 +40,7 @@ export function MarketDetail({ m, profile, sales, onSales }: Props) {
           <Tabs.Indicator className="absolute bottom-0 left-0 h-1 w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)] rounded-t-full bg-brand transition-all duration-200 motion-reduce:transition-none" />
         </Tabs.List>
         <Tabs.Panel value="cost" keepMounted className="pt-4 outline-none">
-          <CostTab m={m} profile={profile} sales={sales} onSales={onSales} onAsk={() => setTab("ask")} />
+          <CostTab m={m} profile={profile} mix={mix} sales={sales} onSales={onSales} onAsk={() => setTab("ask")} />
         </Tabs.Panel>
         <Tabs.Panel value="rules" keepMounted className="pt-4 outline-none">
           {m.statusNote && <p className="mb-3 max-w-[65ch]">{m.statusNote}</p>}
@@ -80,7 +80,7 @@ export function MarketDetail({ m, profile, sales, onSales }: Props) {
   );
 }
 
-function CostTab({ m, profile, sales, onSales, onAsk }: Props & { onAsk: () => void }) {
+function CostTab({ m, profile, mix, sales, onSales, onAsk }: Props & { onAsk: () => void }) {
   const min = daysFor(m);
   const [days, setDays] = useState(min);
   const [on, setOn] = useState<boolean[]>(() => m.costs.map((c) => isOn(c, profile)));
@@ -147,8 +147,8 @@ function CostTab({ m, profile, sales, onSales, onAsk }: Props & { onAsk: () => v
             <span className="block text-[15px] text-soft">Without transport, insurance, stock or your time</span>
           </p>
           <p className="text-right">
-            <span className={`num text-5xl ${n.overBudget ? "text-deep" : ""}`}>{usd(n.cash)}</span>
-            <span className="mt-1 block whitespace-nowrap text-[15px] font-semibold">
+            <span className="num text-5xl">{usd(n.cash)}</span>
+            <span className={`mt-1 block whitespace-nowrap text-[15px] font-semibold ${n.overBudget ? "text-loss" : "text-gain"}`}>
               {n.overBudget ? `${usd(n.cash - profile.budget)} over budget` : `${usd(profile.budget - n.cash)} under budget`}
             </span>
           </p>
@@ -161,17 +161,18 @@ function CostTab({ m, profile, sales, onSales, onAsk }: Props & { onAsk: () => v
           <p className="mt-1 text-lg">
             {n.units === null ? "Each sale loses money at this price." : days > 1 ? `to break even, about ${n.unitsPerDay} a day` : "to break even in one day"}
           </p>
+          {mix > 1 && <p className="text-[15px] text-soft">Based on selling the same number of each of your {mix} products</p>}
           {n.units !== null && (
             <Slider.Root value={Math.min(sales, max)} min={0} max={max} onValueChange={(v) => onSales(Array.isArray(v) ? v[0] : (v as number))} className="mt-5">
               <div className="flex items-baseline justify-between gap-4">
                 <Slider.Label>If you sell <strong>{Math.min(sales, max)}</strong> a day</Slider.Label>
-                <span className={`num text-2xl ${left < 0 ? "text-deep" : ""}`} aria-live="polite">{left < 0 ? `You lose ${usd(-left)}` : `You keep ${usd(left)}`}</span>
+                <span className={`num text-2xl ${left < 0 ? "text-loss" : "text-gain"}`} aria-live="polite">{left < 0 ? `You lose ${usd(-left)}` : `You keep ${usd(left)}`}</span>
               </div>
               <Slider.Control className="flex h-11 touch-none items-center">
                 <Slider.Track className="relative h-2.5 w-full rounded-full bg-line">
-                  <Slider.Indicator className="rounded-full bg-brand" />
+                  <Slider.Indicator className={`rounded-full ${left < 0 ? "bg-loss" : "bg-gain"}`} />
                   <span aria-hidden className="absolute -top-1.5 h-[22px] w-[3px] -translate-x-1/2 bg-ink" style={{ left: `${(100 * (n.unitsPerDay ?? 0)) / max}%` }} />
-                  <Slider.Thumb className="size-7 rounded-full border-[3px] border-brand bg-white shadow has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink" />
+                  <Slider.Thumb className={`size-7 rounded-full border-[3px] ${left < 0 ? "border-loss" : "border-gain"} bg-white shadow has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink`} />
                 </Slider.Track>
               </Slider.Control>
               <p className="relative h-5 text-[15px] text-soft">

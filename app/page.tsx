@@ -10,35 +10,23 @@ import { MarketDetail, STATUS, usd } from "./market-detail";
 
 const START = {
   business: "Nina’s Cookies",
-  product: "Packaged cookies baked in Queens",
   area: "Queens",
-  price: "5",
-  unitCost: "1.75",
   budget: "300",
   hasFoodPermit: false,
 };
 type Form = typeof START;
 
+type Item = { id: number; name: string; price: string; cost: string };
+const FIRST: Item = { id: 1, name: "Packaged cookies", price: "5", cost: "1.75" };
+const MAX_ITEMS = 8;
+const average = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
 const numbers = (m: Market, p: Profile) => breakEven(m.costs.filter((c) => isOn(c, p)), daysFor(m), p);
 const boothPrice = (m: Market) => m.costs.find((c) => c.kind === "booth")?.amount ?? Infinity;
 
-/** The headline comes from the results, so it cannot drift from the cards. */
-function headline(markets: Market[], p: Profile) {
-  const open = markets.filter((m) => m.status !== "closed" && boothPrice(m) < Infinity).sort((a, b) => boothPrice(a) - boothPrice(b));
-  const first = open[0];
-  if (!first) return "No open market publishes its full cost. Start with the organizers below.";
-  const n = numbers(first, p);
-  // A booth with a higher price that needs less cash is the surprise worth showing, even if it is closed for now.
-  const cheaper = [...open, ...markets.filter((m) => m.status === "closed" && boothPrice(m) < Infinity)].find(
-    (m) => boothPrice(m) > boothPrice(first) && numbers(m, p).cash < n.cash,
-  );
-  if (cheaper)
-    return `The ${usd(boothPrice(first))} booth needs ${usd(n.cash)}. The ${usd(boothPrice(cheaper))} booth needs ${usd(numbers(cheaper, p).cash)}${cheaper.status === "closed" ? ", but it is closed for now" : ""}.`;
-  return n.cash > boothPrice(first) ? `The ${usd(boothPrice(first))} booth really takes ${usd(n.cash)} to start.` : `Your lowest starting cost is ${usd(n.cash)}.`;
-}
-
 export default function Home() {
   const [form, setForm] = useState<Form>(START);
+  const [items, setItems] = useState<Item[]>([FIRST]);
   const [steps, setSteps] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -50,13 +38,17 @@ export default function Home() {
     setForm({ ...form, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
   const profile = (): Profile => ({
     business: form.business.trim(),
-    product: form.product.trim(),
+    product: items.map((i) => i.name.trim()).join(", "),
     area: form.area.trim(),
-    price: Number(form.price),
-    unitCost: Number(form.unitCost),
+    // Break-even assumes that the owner sells the same number of each product.
+    price: average(items.map((i) => Number(i.price))),
+    unitCost: average(items.map((i) => Number(i.cost))),
     budget: Number(form.budget),
     hasFoodPermit: form.hasFoodPermit,
   });
+  const edit = (id: number, k: "name" | "price" | "cost") => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setItems(items.map((i) => (i.id === id ? { ...i, [k]: e.target.value } : i)));
+  const addItem = () => setItems([...items, { id: Math.max(...items.map((i) => i.id)) + 1, name: "", price: "", cost: "" }]);
   const show = (result: Result) => {
     setView({ result, profile: profile(), key: Date.now() });
     window.scrollTo({ top: 0 });
@@ -96,7 +88,7 @@ export default function Home() {
       }
       if (!done) throw new Error("The live search did not finish.");
     } catch (err) {
-      if (!done) showSaved(`${err instanceof Error ? err.message : "The live search failed."} These are saved results for a cookie baker in Queens.`);
+      if (!done) showSaved(`${err instanceof Error ? err.message : "The live search failed."} You are seeing an earlier search for a cookie baker in Queens.`);
     } finally {
       setBusy(false);
     }
@@ -115,36 +107,28 @@ export default function Home() {
     const p = view.profile;
     return (
       <>
-        <header className="bg-brand text-white">
-          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 pt-4 sm:px-8">
-            <Logo flip />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <p className="font-medium">
-                {p.product}, {usd(p.price)} each, {usd(p.budget)} budget
-              </p>
-              <button type="button" onClick={() => setView(null)} className="min-h-11 rounded-[10px] bg-white px-4 font-bold text-ink hover:bg-linen">Change</button>
-            </div>
-          </div>
-          <div className="mx-auto max-w-[1320px] px-4 pb-4 pt-4 sm:px-8">
-            <h1 className="max-w-[42ch] text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.02]">
-              {headline(view.result.markets, p).split(/(\$[\d,.]*\d)/).map((t, i) => (
-                // Prices alternate: advertised booth price, then the real cash.
-                <span key={i} className={i % 4 === 3 ? "text-ink" : undefined}>{t}</span>
-              ))}
-            </h1>
+        <header className="border-b border-line">
+          <div className="mx-auto flex h-[72px] max-w-[1320px] items-center px-4 sm:px-8">
+            <Logo />
           </div>
         </header>
-        <div className="awning" aria-hidden />
-        <main className="mx-auto max-w-[1320px] px-4 pb-12 pt-3 sm:px-8">
-          <p className="text-[15px] text-soft">
-            {view.result.saved && (
-              <strong className="text-ink">
-                {notice} Saved on {new Date(view.result.checkedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}.{" "}
-              </strong>
-            )}
-            We read {view.result.pagesRead} pages. Select the source beside a price to see the organizer’s own words.
-          </p>
-          <Tabs.Root key={view.key} defaultValue={ranked[0]?.id} orientation="vertical" className="mt-4 grid gap-x-12 gap-y-8 lg:grid-cols-[340px_minmax(0,1fr)]">
+        <main className="mx-auto max-w-[1320px] px-4 pb-12 pt-5 sm:px-8">
+          <section aria-label="Your business" className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-2xl bg-linen px-5 py-3">
+            <dl className="flex flex-wrap gap-x-10 gap-y-2">
+              <Fact label="Business">{p.business}</Fact>
+              <Fact label={items.length > 1 ? "Products" : "Product"}>{items.map((i) => `${i.name} ${usd(Number(i.price))}`).join(", ")}</Fact>
+              <Fact label="Area">{p.area}</Fact>
+              <Fact label="Budget">{usd(p.budget)}</Fact>
+            </dl>
+            <button type="button" onClick={() => setView(null)} className="btn">Change</button>
+          </section>
+          {notice && <p role="status" className="mt-3">{notice}</p>}
+          <Tabs.Root key={view.key} defaultValue={ranked[0]?.id} orientation="vertical" className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[372px_minmax(0,1fr)]">
+            <div>
+              <h1 className="text-[28px] font-bold leading-[1.1] tracking-tight">Popular and upcoming markets</h1>
+              <p className="mb-4 mt-1.5 text-[15px] text-soft">
+                Checked {new Date(view.result.checkedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
+              </p>
             <Tabs.List aria-label="Markets" className="grid content-start gap-2">
               {ranked.map((m) => {
                 const n = numbers(m, p);
@@ -152,7 +136,7 @@ export default function Home() {
                   <Tabs.Tab
                     key={m.id}
                     value={m.id}
-                    className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-4 rounded-xl bg-linen px-4 py-3 text-left hover:bg-[#efe9dc] data-[active]:bg-ink data-[active]:text-white"
+                    className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-4 rounded-2xl border border-line px-4 py-3.5 text-left transition-colors hover:border-ink data-[active]:border-[#cb3f17] data-[active]:bg-[#cb3f17] data-[active]:text-white"
                   >
                     <span>
                       <span className="block font-display text-lg font-bold leading-snug">{m.name}</span>
@@ -166,10 +150,11 @@ export default function Home() {
                 );
               })}
             </Tabs.List>
+            </div>
             <div className="min-w-0">
               {ranked.map((m) => (
                 <Tabs.Panel key={m.id} value={m.id} keepMounted className="outline-none">
-                  <MarketDetail m={m} profile={p} sales={sales} onSales={setSales} />
+                  <MarketDetail m={m} profile={p} mix={items.length} sales={sales} onSales={setSales} />
                 </Tabs.Panel>
               ))}
             </div>
@@ -180,34 +165,79 @@ export default function Home() {
   }
 
   return (
-    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)]">
+    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
       <div className="flex flex-col justify-center px-4 py-6 sm:px-10 lg:pl-[max(2.5rem,calc(50vw-620px))] lg:pr-14">
         <Logo />
-        <h1 className="mt-7 max-w-[20ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl">Know what a market booth really costs</h1>
+        <h1 className="mt-7 max-w-[20ch] text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">Know what a market booth really costs</h1>
         <p className="mt-3 max-w-[46ch] text-lg">We read the organizers’ pages and show you the cash you need and how many you must sell to break even.</p>
         <form onSubmit={search} className="mt-6 grid grid-cols-6 gap-x-4 gap-y-4">
           <Field span="col-span-6 sm:col-span-3" label="Your business"><input required maxLength={120} className="field" value={form.business} onChange={set("business")} /></Field>
           <Field span="col-span-6 sm:col-span-3" label="Your area"><input required maxLength={80} className="field" value={form.area} onChange={set("area")} /></Field>
-          <Field span="col-span-6" label="What you sell"><input required maxLength={200} className="field" value={form.product} onChange={set("product")} /></Field>
-          <Field span="col-span-2" label="Price, $"><input required type="number" min="0.01" step="0.01" className="field" value={form.price} onChange={set("price")} /></Field>
-          <Field span="col-span-2" label="Cost to make, $"><input required type="number" min="0" step="0.01" className="field" value={form.unitCost} onChange={set("unitCost")} /></Field>
-          <Field span="col-span-2" label="Budget, $"><input required type="number" min="0" className="field" value={form.budget} onChange={set("budget")} /></Field>
-          <label className="col-span-6 flex min-h-11 items-center gap-3">
+          <fieldset className="col-span-6">
+            <legend className="mb-1 text-[15px] font-semibold">What you sell</legend>
+            <div className="overflow-hidden rounded-[10px] border border-[#a3a7a9]">
+              <div aria-hidden className="grid grid-cols-[1fr_76px_92px_44px] bg-linen text-[15px] text-soft sm:grid-cols-[1fr_110px_130px_48px]">
+                <span className="px-3.5 py-1.5">Product</span>
+                <span className="px-3 py-1.5">Price</span>
+                <span className="py-1.5 pl-3">Cost to make</span>
+              </div>
+              {items.map((it, i) => (
+                <div key={it.id} className="grid grid-cols-[1fr_76px_92px_44px] border-t border-line sm:grid-cols-[1fr_110px_130px_48px]">
+                  <input required autoFocus={i > 0 && !it.name} maxLength={60} aria-label={`Product ${i + 1}`} placeholder="Product name" className="cell" value={it.name} onChange={edit(it.id, "name")} />
+                  <Money label={`Price of product ${i + 1}`} min="0.01" value={it.price} onChange={edit(it.id, "price")} />
+                  <Money label={`Cost to make product ${i + 1}`} min="0" value={it.cost} onChange={edit(it.id, "cost")} />
+                  {items.length > 1 ? (
+                    <button type="button" aria-label={`Remove ${it.name || `product ${i + 1}`}`} onClick={() => setItems(items.filter((x) => x.id !== it.id))} className="grid place-items-center border-l border-line text-soft hover:bg-linen hover:text-ink focus-visible:-outline-offset-3">
+                      <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-2" aria-hidden><path d="m3 3 10 10M13 3 3 13" /></svg>
+                    </button>
+                  ) : (
+                    <span className="border-l border-line" />
+                  )}
+                </div>
+              ))}
+              {items.length < MAX_ITEMS && (
+                <button type="button" onClick={addItem} className="flex h-12 w-full items-center gap-2 border-t border-line px-3.5 font-semibold text-deep hover:bg-linen focus-visible:-outline-offset-3">
+                  <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-2" aria-hidden><path d="M8 2v12M2 8h12" /></svg>
+                  Add a product
+                </button>
+              )}
+            </div>
+          </fieldset>
+          <Field span="col-span-6 sm:col-span-2" label="Budget, $"><input required type="number" min="0" className="field" value={form.budget} onChange={set("budget")} /></Field>
+          <label className="col-span-6 flex h-12 items-center gap-3 self-end sm:col-span-4 sm:pl-2">
             <input type="checkbox" checked={form.hasFoodPermit} onChange={set("hasFoodPermit")} className="size-5 accent-deep" />
             I already have an NYC food permit
           </label>
           <div className="col-span-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             <button disabled={busy} className="btn btn-main min-w-44 text-lg">{busy ? "Finding markets…" : "Find markets"}</button>
-            <button type="button" disabled={busy} onClick={() => showSaved("Saved results for a cookie baker in Queens.")} className="link min-h-11">
+            <button type="button" disabled={busy} onClick={() => showSaved("")} className="link min-h-11">
               Show saved results
             </button>
           </div>
         </form>
       </div>
-      <div ref={panel} className={`flex-col items-center justify-center bg-brand p-8 text-white lg:flex lg:p-12 ${busy ? "flex" : "hidden"}`}>
+      <div ref={panel} className={`m-3 flex-col items-center justify-center rounded-3xl bg-brand p-8 text-white lg:flex lg:p-12 ${busy ? "flex" : "hidden"}`}>
         {busy ? <Progress steps={steps} /> : <Stall className="w-full max-w-[560px]" />}
       </div>
     </main>
+  );
+}
+
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="text-[15px] leading-tight text-soft">{label}</dt>
+      <dd className="font-semibold">{children}</dd>
+    </div>
+  );
+}
+
+function Money({ label, ...input }: { label: string } & React.ComponentProps<"input">) {
+  return (
+    <span className="relative border-l border-line">
+      <span aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 text-soft">$</span>
+      <input required type="number" step="0.01" aria-label={label} className="cell !pl-7" {...input} />
+    </span>
   );
 }
 

@@ -6,10 +6,12 @@
   --font-logo: var(--font-quicksand);
   --color-ink: #12181b;
   --color-soft: #4b5357;
-  --color-line: #dcd8cf;
-  --color-linen: #f7f4ec;
+  --color-line: #e3e4e4;
+  --color-linen: #f5f5f4;
   --color-brand: #d9481f;
   --color-deep: #b23410;
+  --color-gain: #14753a;
+  --color-loss: #c2132b;
 }
 
 body {
@@ -22,7 +24,7 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--font-gabarito), system-ui, sans-serif; text-wrap: balance; }
-.num { font-family: var(--font-gabarito), system-ui, sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+.num { font-family: var(--font-gabarito), system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.015em; }
 
 :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
 button, label:has(input[type="checkbox"]) { cursor: pointer; }
@@ -36,11 +38,14 @@ button, label:has(input[type="checkbox"]) { cursor: pointer; }
 .btn-main { background: var(--color-deep); border-color: var(--color-deep); color: #fff; }
 .btn-main:hover { background: #92290b; }
 
-.field { width: 100%; height: 48px; border: 1.5px solid #a9a69d; border-radius: 10px; background: #fff; padding: 0 14px; font-size: 18px; }
+.field { width: 100%; height: 48px; border: 1px solid #a3a7a9; border-radius: 10px; background: #fff; padding: 0 14px; font-size: 18px; }
 .field:hover { border-color: var(--color-ink); }
 .field:focus { outline: 3px solid var(--color-brand); outline-offset: 0; border-color: transparent; }
 
-.leader { flex: 1; min-width: 16px; border-bottom: 2px dotted #b5b1a6; transform: translateY(-5px); }
+.leader { flex: 1; min-width: 16px; border-bottom: 2px dotted #c3c6c7; transform: translateY(-5px); }
 
-/* The stall awning from the logo, as the lower edge of the orange band */
-.awning { height: 30px; background: repeating-linear-gradient(90deg, var(--color-brand) 0 36px, var(--color-linen) 36px 72px); -webkit-mask: radial-gradient(circle at 18px 12px, #000 17.5px, transparent 18px) 0 0 / 36px 30px repeat-x; mask: radial-gradient(circle at 18px 12px, #000 17.5px, transparent 18px) 0 0 / 36px 30px repeat-x; }
+/* Inputs inside the product table */
+.cell { width: 100%; height: 48px; padding: 0 14px; background: transparent; font-size: 18px; appearance: textfield; }
+.cell::-webkit-inner-spin-button { display: none; }
+.cell:focus { outline: 3px solid var(--color-brand); outline-offset: -3px; }
+.cell::placeholder { color: #6a7276; }
