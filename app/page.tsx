@@ -136,14 +136,14 @@ export default function Home() {
           </div>
         </header>
         <main className="mx-auto max-w-[1320px] px-4 pb-12 pt-5 sm:px-8">
-          <section aria-label="Your business" className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-2xl bg-linen px-5 py-3">
-            <dl className="flex flex-wrap gap-x-10 gap-y-2">
+          <section aria-label="Your business" className="flex flex-col items-start justify-between gap-x-8 gap-y-3 rounded-2xl bg-linen px-5 py-3 sm:flex-row sm:items-center">
+            <dl className="flex min-w-0 flex-wrap gap-x-10 gap-y-2 lg:flex-nowrap">
               <Fact label="Business">{p.business}</Fact>
               <Fact label={items.length > 1 ? "Products" : "Product"}>{items.map((i) => `${i.name} ${usd(Number(i.price))}`).join(", ")}</Fact>
               <Fact label="Area">{p.area}</Fact>
               <Fact label="Budget">{usd(p.budget)}</Fact>
             </dl>
-            <button type="button" onClick={() => setView(null)} className="btn">Change</button>
+            <button type="button" onClick={() => setView(null)} className="btn shrink-0">Change</button>
           </section>
           {notice && <p role="status" className="mt-3">{notice}</p>}
           <Tabs.Root key={view.key} defaultValue={ranked[0]?.id} orientation="vertical" className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[372px_minmax(0,1fr)]">
