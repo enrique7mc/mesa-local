@@ -28,9 +28,14 @@ export function MarketDetail({ m, profile, mix, sales, onSales, watching, onWatc
   return (
     <div>
       <h3 className="text-[28px] font-bold leading-[1.1] tracking-tight">{m.name}</h3>
-      <p className="mt-1 text-soft">
-        <strong className="text-ink">{STATUS[m.status]}.</strong> {m.location}. {m.schedule}
-      </p>
+      <dl className="mt-3 grid gap-x-10 gap-y-2 sm:grid-cols-[auto_1fr_1fr]">
+        {[["Status", STATUS[m.status]], ["Where", m.location], ["When", m.schedule]].map(([label, text]) => (
+          <div key={label} className="grid grid-cols-[64px_1fr] items-baseline sm:block">
+            <dt className="text-[15px] text-soft">{label}</dt>
+            <dd className="text-pretty font-semibold leading-snug">{text}</dd>
+          </div>
+        ))}
+      </dl>
       {m.status === "closed" && <Watch m={m} watching={watching} onWatch={onWatch} />}
       <Tabs.Root value={tab} onValueChange={(v) => setTab(String(v))} className="mt-2">
         <Tabs.List className="relative flex gap-x-5 overflow-x-auto border-b-[1.5px] border-line sm:gap-x-8">
