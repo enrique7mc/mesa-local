@@ -15,11 +15,12 @@ const RULES = `You help a small business owner in New York City compare places t
 Markets
 - Return up to 4 markets where this product could be sold in New York City, best fit first. Include a market whose application has closed if a searcher could mistake it for open, with status "closed".
 - Merge pages about the same market into one entry. name is the short name that a local would use, without a list in parentheses.
+- If one organizer runs several markets with the same application and prices, return only the best fit of them, named for that market.
 - A market's status is "open" only if a page shows a current or upcoming season that accepts vendors.
 
 Costs
 - Choose the one cheapest booth option that this product qualifies for. List only that booth option, not the alternatives.
-- List the other costs a first-time vendor with no equipment needs on day one: registration, one table, a required tablecloth, one chair. Skip items that the fee already includes. Set needed to true for these. Skip optional upgrades, penalties and parking.
+- List the other costs a first-time vendor with no equipment needs on day one: registration, the cheapest table, a required tablecloth, one chair. Skip items that the fee already includes. Set needed to true for these. Skip optional upgrades, penalties and parking.
 - If one price covers a table and chairs together, list it once.
 - If the market requires food vendors to hold a Temporary Food Service Establishment permit, add that permit with kind "food_permit" and the fee from the city page. Do not add it when the market requires it only for food prepared on site and this product is packaged.
 - amount is in US dollars. Never estimate one. If the pages do not state a booth fee, leave it out and add a question to missing.
