@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mesa Local
 
-## Getting Started
+Find local markets in New York City, see the real cost of a booth, and know how many you must sell to break even.
 
-First, run the development server:
+Built at the Claude Community x Tavily Build Day, New York, December 12, 2026. Track 2: Main Street.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## How it works
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Tavily searches the open web and a short list of NYC market organizers.
+2. The app reads the organizer pages, and the application forms and price sheets that they link to.
+3. Claude turns the pages into costs, rules, outdated prices and open questions. Each has an exact quote.
+4. Code checks that each quote is on its page. A cost that fails the check becomes a question for the organizer.
+5. Code calculates the break-even. Claude does not do the math.
+6. Claude drafts answers to the application form from the owner's own facts.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set `TAVILY_API_KEY` and `ANTHROPIC_API_KEY` in your local Next.js environment file. Then run:
 
-## Learn More
+    npm install
+    npm run dev
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`data/saved.json` holds one real run. The app shows it, with a label, if the live search fails.

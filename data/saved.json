@@ -1,0 +1,478 @@
+{
+ "markets": [
+  {
+   "id": "m0",
+   "name": "Queens Night Market",
+   "location": "New York Hall of Science, Flushing Meadows Corona Park, Queens",
+   "schedule": "Saturday nights, 4PM - Midnight, April 17 to October 30, 2027 (tentative)",
+   "url": "https://bit.ly/2027-QNM-Vendor",
+   "status": "open",
+   "statusNote": "2027 vendor application is posted. 2027 fees are not final yet.",
+   "fit": "Good fit: a Queens market that takes retail food, and the $5 cookie price meets the price cap.",
+   "minDays": {
+    "value": 5,
+    "quote": "There will be a FIVE-WEEK MINIMUM for new vendors.",
+    "url": "https://bit.ly/2027-QNM-Vendor"
+   },
+   "costs": [
+    {
+     "label": "Retail Food Products tent",
+     "kind": "booth",
+     "amount": 80,
+     "per": "day",
+     "upTo": true,
+     "needed": true,
+     "quote": "Retail Food Products: $80/night or less",
+     "url": "https://bit.ly/2027-QNM-Vendor"
+    },
+    {
+     "label": "One table and one chair rental",
+     "kind": "equipment",
+     "amount": 5,
+     "per": "day",
+     "upTo": false,
+     "needed": true,
+     "quote": "$5 for one table and one chair",
+     "url": "https://bit.ly/2027-QNM-Vendor"
+    },
+    {
+     "label": "NYC Temporary Food Service Establishment permit",
+     "kind": "food_permit",
+     "amount": 70,
+     "per": "once",
+     "upTo": false,
+     "needed": true,
+     "quote": "$70 for an annual permit",
+     "url": "https://nyc-business.nyc.gov/nycbusiness/description/temporary-food-service-establishment-permit/about"
+    }
+   ],
+   "rules": [
+    {
+     "text": "Food items have a general price cap of $5, with some $6 exceptions.",
+     "quote": "We have a general $5 maximum per item, with $6 limited exceptions.",
+     "url": "https://queensnightmarket.com/join-us"
+    },
+    {
+     "text": "Food vendors need an FSE or TFSE permit and a Food Protection Certificate.",
+     "quote": "Food vendors will need a Food Service Establishment Permit (FSE) or a Temporary Food Service Establishment Permit (TFSE)",
+     "url": "https://bit.ly/2027-QNM-Vendor"
+    },
+    {
+     "text": "Vendors are charged a parking fee per vehicle.",
+     "quote": "Vendors will be charged $10 (or less) parking fee per vehicle",
+     "url": "https://bit.ly/2027-QNM-Vendor"
+    },
+    {
+     "text": "A 10x10 tent is included, but tables and chairs are limited.",
+     "quote": "Every space rental will include an unbranded 10’ x 10’ tent.",
+     "url": "https://bit.ly/2027-QNM-Vendor"
+    },
+    {
+     "text": "Fees are not refundable, even in bad weather.",
+     "quote": "Fees are non-refundable.",
+     "url": "https://bit.ly/2027-QNM-Vendor"
+    }
+   ],
+   "outdated": [
+    {
+     "what": "Retail food tent fee",
+     "oldValue": "$75 per night or less",
+     "old": {
+      "quote": "RETAIL FOOD PRODUCTS TENT $75/NIGHT (or less)",
+      "url": "https://queensnightmarket.com/join-us"
+     },
+     "newValue": "$80 per night or less",
+     "current": {
+      "quote": "Retail Food Products: $80/night or less",
+      "url": "https://bit.ly/2027-QNM-Vendor"
+     }
+    }
+   ],
+   "missing": [
+    "What is the final 2027 per-night fee for a retail food tent over five nights?",
+    "Does the application deadline or acceptance date fall before April 2027?",
+    "Is insurance required, and how much does the insurance waiver cost?",
+    "Is a TFSE permit needed for packaged cookies, or is a Home Processor registration enough?"
+   ],
+   "contact": {
+    "email": "vendor@queensnightmarket.com",
+    "phone": null,
+    "url": "https://bit.ly/2027-QNM-Vendor",
+    "source": "https://bit.ly/2027-QNM-Vendor"
+   },
+   "form": {
+    "url": "https://bit.ly/2027-QNM-Vendor",
+    "questions": [
+     {
+      "question": "Name",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Business Name",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Primary Phone Number",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Secondary Phone Number",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Email Address",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Website // Social Media (if none, respond N/A)",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Business Address",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Description of Menu Items, Products, or Services",
+      "help": "",
+      "options": []
+     },
+     {
+      "question": "Price of Goods",
+      "help": "List price of each proposed menu item for food, or provide an example range for art and merchandise. For food vendor applicants, please be aware of our general $5/$6 price cap on food items. Food vendors who wish to sell food at $6 (or possibly $7) will pay a premium on their vendor fees. [NOTE: We are exploring the possibility of raising the food price cap to $7 next year, but we will not make a final decision about this until sometime next year.]",
+      "options": []
+     },
+     {
+      "question": "Please Click on the Dates You Would Like to Participate from the Following",
+      "help": "Our tentative schedule is listed below. Please check off all dates desired. There will be a FIVE-WEEK MINIMUM for new vendors. There is a ten-week minimum for returning vendors. Priority is given to vendors who commit to more dates. Prices depend on the number of dates committed to and whether payment is made in full.",
+      "options": [
+       "April 17th",
+       "April 24th",
+       "May 1st",
+       "May 8th",
+       "May 15th",
+       "May 22nd",
+       "May 29th",
+       "June 5th",
+       "June 12th",
+       "June 19th",
+       "June 26th",
+       "July 3rd",
+       "July 10th",
+       "July 17th",
+       "July 24th",
+       "July 31st",
+       "August 7th",
+       "August 14th",
+       "August 21st",
+       "September 18th",
+       "September 25th",
+       "October 2nd",
+       "October 9th",
+       "October 16th",
+       "October 23rd",
+       "October 30th"
+      ]
+     },
+     {
+      "question": "Do you have a NYS Certificate of Authority?",
+      "help": "",
+      "options": [
+       "Yes",
+       "No",
+       "No, but I will have one by the date of the event"
+      ]
+     },
+     {
+      "question": "Do you have a Food Service Establishment Permit (FSE) or a Temporary Food Service Establishment Permit (TFSE) if you are serving food?",
+      "help": "",
+      "options": [
+       "Yes",
+       "No",
+       "Not serving food"
+      ]
+     },
+     {
+      "question": "Do you have a Food Protection Certificate if you are serving food?",
+      "help": "",
+      "options": [
+       "Yes",
+       "No",
+       "Not serving food"
+      ]
+     },
+     {
+      "question": "Does your business have insurance?",
+      "help": "",
+      "options": [
+       "Yes",
+       "No"
+      ]
+     },
+     {
+      "question": "Provide a few sentences 1) relating your Menu, Goods, or Art to your cultural/ethnic background or heritage and 2) explaining why you would like to participate at the Night Market.",
+      "help": "We want our vendors to share their stories, influences, and inspiration with our visitors. We have a strong preference for vendors who can help represent the unique ethnic diversity of NYC.",
+      "options": []
+     },
+     {
+      "question": "List any equipment needed on-site. Tents will be provided for all vendors. A limited number of tables and chairs will be available for rent -- $5 for one table and one chair. Access to electrical outlets on-site will incur a surcharge.",
+      "help": "List equipment (tables, chairs, electrical outlets, etc.) that you will need the organizer or venue to provide -- Include all electrical specifications if you require electrical outlets. We will likely not permit vendors to bring their own generators this year.",
+      "options": []
+     },
+     {
+      "question": "Type of Vendor Space and Additional Amenities",
+      "help": "Select the appropriate tent rental that applies to you and all services you would require. We provide a tent for each of our vendors. Actual price depends on number of nights committed and payment terms. (Note: Corporate and nonprofit activation priced separately.) **We are still working on what vendor fees will be for 2027, and they are subject to change based on final cost analysis and confirmation of sponsorships. In 2026, these listed vendor fees were subsidized thanks to major support from Citizens Philanthropic Foundation. If there are any changes to price caps and price restrictions, we will let everyone know ASAP.",
+      "options": [
+       "Art/Merchandise Tent: $55 or less",
+       "Retail Food (Condiments, Jarred Goods, etc): $80 or less",
+       "Food Prepared On-Site Tent w/Menu @ $5 or under: $90 or less",
+       "Food Prepared On-Site Tent w/Menu @ $6: $150 or less",
+       "Food Prepared On-Site Tent w/Menu @ $7: $250 or less (TBD if this is an option)",
+       "20A/120V Duplex Plug(s) (Additional charge)"
+      ]
+     },
+     {
+      "question": "Are you a first-time or very early-stage entrepreneur? Meaning, if accepted, Queens Night Market would be your first business project?",
+      "help": "",
+      "options": [
+       "Yes",
+       "No"
+      ]
+     },
+     {
+      "question": "If you answered YES to the previous question (ie, you are a first-time entrepreneur), would you be interested in joining a free year-long entrepreneurship training program (meeting about once a month) for new Queens Night Market vendors?",
+      "help": "",
+      "options": [
+       "Yes",
+       "No"
+      ]
+     },
+     {
+      "question": "Preferred method of payment",
+      "help": "If accepted as a vendor",
+      "options": [
+       "Credit Card / PayPal (3% Processing Fee)",
+       "ACH (1% Processing Fee)",
+       "Venmo / Zelle",
+       "Cash / Check / Money Order"
+      ]
+     },
+     {
+      "question": "Vendor has read the Vendor and Space Rental Guidelines",
+      "help": "",
+      "options": [
+       "By checking here, I confirm that I have read the Vendor and Space Rental Guidelines above and wish to submit my application"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "m1",
+   "name": "Grand Bazaar NYC",
+   "location": "Manhattan (Upper West Side school yard and cafeteria)",
+   "schedule": "Sundays and some Saturdays; winter dates January 10 to March 28, 2027",
+   "url": "https://grandbazaarnyc.org/vendorstuff",
+   "status": "closed",
+   "statusNote": "The Winter 2027 season application is closed. The waitlist is for approved vendors only.",
+   "fit": "Fits well: baked and packaged foods are allowed, even indoors, but new vendors cannot apply now.",
+   "minDays": null,
+   "costs": [
+    {
+     "label": "Indoor 6' cafeteria space",
+     "kind": "booth",
+     "amount": 85,
+     "per": "day",
+     "upTo": false,
+     "needed": true,
+     "quote": "6’ space: $85",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "label": "New vendor registration",
+     "kind": "registration",
+     "amount": 50,
+     "per": "once",
+     "upTo": false,
+     "needed": true,
+     "quote": "Non-refundable New Vendor Registration Fee: $50 (One-time only)",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "label": "4' table rental",
+     "kind": "equipment",
+     "amount": 10,
+     "per": "day",
+     "upTo": false,
+     "needed": true,
+     "quote": "4’ Table  $10 ($9.18 + tax)",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "label": "Fabric tablecloth rental",
+     "kind": "equipment",
+     "amount": 15,
+     "per": "day",
+     "upTo": false,
+     "needed": true,
+     "quote": "Fabric Tablecloth  $15 ($13.78 + tax)",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "label": "Chair rental",
+     "kind": "equipment",
+     "amount": 5,
+     "per": "day",
+     "upTo": false,
+     "needed": true,
+     "quote": "Chair  $5 ($4.59 + tax)",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    }
+   ],
+   "rules": [
+    {
+     "text": "Only select packaged foods and baked goods are allowed indoors.",
+     "quote": "Only select packaged foods and baked goods are permitted.",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "text": "Tables need a fabric tablecloth.",
+     "quote": "6’ Table  $15 ($13.78 + tax)  Must use fabric tablecloth.",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "text": "All reservations must be paid in full in advance and payments are final.",
+     "quote": "All reservations must be paid in full in advance to be con fi rmed.",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "text": "A no-show costs a penalty on top of the lost fee.",
+     "quote": "$100 (In addition to forfeited space payment, booking penalty, and vendor review)",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    }
+   ],
+   "outdated": [
+    {
+     "what": "Indoor 6' space fee",
+     "oldValue": "$75",
+     "old": {
+      "quote": "6-ft. space: $75",
+      "url": "https://grandbazaarnyc.org/wp-content/uploads/2025/11/Updated-Pricing-Oct2025-5.pdf"
+     },
+     "newValue": "$85",
+     "current": {
+      "quote": "6’ space: $85",
+      "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+     }
+    }
+   ],
+   "missing": [
+    "When does the next season application open for new vendors?",
+    "Do packaged cookies need a TFSE permit here?",
+    "Is insurance required for indoor vendors?"
+   ],
+   "contact": {
+    "email": "vendor@grandbazaarnyc.org",
+    "phone": null,
+    "url": "https://grandbazaarnyc.org/wp-content/uploads/2025/06/Grand-Bazaar-NYC-Vendor-Kit-5.2025-FIN.docx.pdf",
+    "source": "https://grandbazaarnyc.org/wp-content/uploads/2025/06/Grand-Bazaar-NYC-Vendor-Kit-5.2025-FIN.docx.pdf"
+   },
+   "form": null
+  },
+  {
+   "id": "m2",
+   "name": "We Eat Here markets (Bronx Night Market, Brooklyn Eats Here, Harlem Summer Nights, Latin Food Fest)",
+   "location": "Bronx, Brooklyn (Industry City), Harlem",
+   "schedule": "14 dates, May 8 to Oct 9, 2027",
+   "url": "https://weeathere.com/vendors/apply?market=BNM",
+   "status": "open",
+   "statusNote": "2027 vendor application is open.",
+   "fit": "Packaged food is allowed, but $350 plus $150 marketing per date is over the $300 budget.",
+   "minDays": null,
+   "costs": [
+    {
+     "label": "Packaged food spot",
+     "kind": "booth",
+     "amount": 350,
+     "per": "day",
+     "upTo": false,
+     "needed": true,
+     "quote": "Packaged food or drinks · $350 per date",
+     "url": "https://weeathere.com/vendors/apply?market=BNM"
+    },
+    {
+     "label": "Marketing fee",
+     "kind": "other",
+     "amount": 150,
+     "per": "day",
+     "upTo": false,
+     "needed": true,
+     "quote": "The marketing fee ($150 per date)",
+     "url": "https://weeathere.com/vendors/apply?market=BNM"
+    },
+    {
+     "label": "Application fee",
+     "kind": "registration",
+     "amount": 50,
+     "per": "once",
+     "upTo": false,
+     "needed": true,
+     "quote": "The application fee is **$50**",
+     "url": "https://weeathere.com/vendors/apply?market=BNM"
+    },
+    {
+     "label": "NYC Temporary Food Service Establishment permit",
+     "kind": "food_permit",
+     "amount": 70,
+     "per": "once",
+     "upTo": false,
+     "needed": true,
+     "quote": "$70 for an annual permit",
+     "url": "https://nyc-business.nyc.gov/nycbusiness/description/temporary-food-service-establishment-permit/about"
+    }
+   ],
+   "rules": [
+    {
+     "text": "Packaged food counts as food and needs NYC Health permits.",
+     "quote": "Anything eaten or drunk on site, including packaged food. Needs NYC Health permits.",
+     "url": "https://weeathere.com/vendors/apply?market=BNM"
+    },
+    {
+     "text": "Vendors bring their own tent, tables, chairs and 25 lb weights.",
+     "quote": "tent, tables, chairs, 25 lb weights on every tent leg",
+     "url": "https://weeathere.com/vendors/apply?market=BNM"
+    },
+    {
+     "text": "Every booth needs an FDNY-tagged ABC fire extinguisher.",
+     "quote": "Fire extinguishers, serviced in the last 12 months",
+     "url": "https://weeathere.com/vendors/apply?market=BNM"
+    },
+    {
+     "text": "TFSE permit is due 35 days before the first date.",
+     "quote": "due 35 days before your first date",
+     "url": "https://weeathere.com/vendors/apply?market=BNM"
+    }
+   ],
+   "outdated": [],
+   "missing": [
+    "What insurance coverage amount is required?",
+    "What is the cost if I bring no tent?"
+   ],
+   "contact": {
+    "email": "info@weeathere.com",
+    "phone": null,
+    "url": "https://weeathere.com/vendors/apply?market=BNM",
+    "source": "https://weeathere.com/vendors/apply?market=BNM"
+   },
+   "form": null
+  }
+ ],
+ "checkedAt": "2026-12-12T19:03:10.430Z",
+ "pagesRead": 18
+}
