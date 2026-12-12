@@ -1,40 +1,46 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-archivo);
-  --color-ink: #111111;
-  --color-soft: #4a4a4a;
-  --color-line: #c9c9c9;
-  --color-sign: #ffdf1b;
-  --color-price: #c8102e;
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-gabarito);
+  --font-logo: var(--font-quicksand);
+  --color-ink: #12181b;
+  --color-soft: #4b5357;
+  --color-line: #dcd8cf;
+  --color-linen: #f7f4ec;
+  --color-brand: #d9481f;
+  --color-deep: #b23410;
 }
 
 body {
   background: #fff;
   color: var(--color-ink);
-  font-family: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  font-family: var(--font-hanken), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   font-size: 17px;
   line-height: 1.45;
 }
 
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-gabarito), system-ui, sans-serif; text-wrap: balance; }
+.num { font-family: var(--font-gabarito), system-ui, sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
 
-/* Lettering of a grocery price sign */
-.sign { font-stretch: 72%; font-weight: 850; line-height: 0.95; letter-spacing: -0.01em; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+button, label:has(input[type="checkbox"]) { cursor: pointer; }
 
-:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
-button, summary, label:has(input[type="checkbox"]) { cursor: pointer; }
 .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.link:hover { text-decoration-thickness: 3px; }
+.link:hover { color: var(--color-deep); text-decoration-thickness: 2px; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--color-ink); font-weight: 700; }
-.btn:hover { background: var(--color-sign); color: var(--color-ink); }
-.btn:disabled { opacity: 0.55; cursor: default; }
-.btn-main { background: var(--color-ink); color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1.5px solid var(--color-ink); font-weight: 700; background: #fff; transition: background-color 120ms; }
+.btn:hover { background: var(--color-linen); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-main { background: var(--color-deep); border-color: var(--color-deep); color: #fff; }
+.btn-main:hover { background: #92290b; }
 
-.field { width: 100%; height: 44px; border: 0; border-bottom: 2px solid var(--color-ink); background: transparent; padding: 0; font-size: 20px; font-weight: 600; border-radius: 0; }
-.field:focus { outline: none; background: var(--color-sign); box-shadow: 0 0 0 6px var(--color-sign); }
+.field { width: 100%; height: 48px; border: 1.5px solid #a9a69d; border-radius: 10px; background: #fff; padding: 0 14px; font-size: 18px; }
+.field:hover { border-color: var(--color-ink); }
+.field:focus { outline: 3px solid var(--color-brand); outline-offset: 0; border-color: transparent; }
 
-/* Dotted leaders between an item and its price, as on a bill */
-.leader { flex: 1; min-width: 16px; border-bottom: 2px dotted #8a8a8a; transform: translateY(-5px); }
+.leader { flex: 1; min-width: 16px; border-bottom: 2px dotted #b5b1a6; transform: translateY(-5px); }
+
+/* The stall awning from the logo, as the lower edge of the orange band */
+.awning { height: 30px; background: repeating-linear-gradient(90deg, var(--color-brand) 0 36px, var(--color-linen) 36px 72px); -webkit-mask: radial-gradient(circle at 18px 12px, #000 17.5px, transparent 18px) 0 0 / 36px 30px repeat-x; mask: radial-gradient(circle at 18px 12px, #000 17.5px, transparent 18px) 0 0 / 36px 30px repeat-x; }

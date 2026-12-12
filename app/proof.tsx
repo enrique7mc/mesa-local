@@ -13,10 +13,10 @@ export const host = (u: string) => {
 export function Proof({ quote, url, label }: Cite & { label?: string }) {
   return (
     <Popover.Root>
-      <Popover.Trigger className="link whitespace-nowrap text-[15px] text-soft hover:text-ink">{label ?? host(url)}</Popover.Trigger>
+      <Popover.Trigger className="link whitespace-nowrap text-[15px] text-soft">{label ?? host(url)}</Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8} collisionPadding={16} className="z-10">
-          <Popover.Popup className="w-[min(360px,calc(100vw-32px))] border-2 border-ink bg-white p-4 outline-none">
+          <Popover.Popup className="w-[min(360px,calc(100vw-32px))] rounded-xl border-[1.5px] border-ink bg-white p-4 shadow-lg outline-none">
             <Popover.Title className="text-[15px] text-soft">The page says</Popover.Title>
             <Popover.Description className="my-2 text-lg font-semibold leading-snug">“{quote}”</Popover.Description>
             <a href={url} target="_blank" rel="noreferrer" className="link font-semibold">

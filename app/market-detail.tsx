@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Checkbox } from "@base-ui/react/checkbox";
 import { NumberField } from "@base-ui/react/number-field";
+import { Slider } from "@base-ui/react/slider";
+import { Tabs } from "@base-ui/react/tabs";
 import type { Draft, Market, Profile } from "@/lib/contract";
 import { breakEven, costTotal, daysFor, isOn, profit } from "@/lib/math";
 import { host, Proof } from "./proof";
@@ -11,145 +13,186 @@ export const usd = (n: number) =>
   (n < 0 ? "−" : "") + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 export const STATUS = { open: "Taking applications", closed: "Closed for now", unknown: "Ask if it is open" };
-export type Days = { slow: number; normal: number; good: number };
 
-export function MarketDetail({ m, profile, sales }: { m: Market; profile: Profile; sales: Days }) {
+type Props = { m: Market; profile: Profile; sales: number; onSales: (n: number) => void };
+
+export function MarketDetail({ m, profile, sales, onSales }: Props) {
+  const [tab, setTab] = useState("cost");
+  const tabs = [
+    ["cost", "Cost"],
+    ["rules", "Rules"],
+    ["ask", "Ask organizer"],
+    ["apply", "Apply"],
+  ];
+  return (
+    <div>
+      <h3 className="text-3xl font-extrabold leading-tight">{m.name}</h3>
+      <p className="mt-1 text-soft">
+        <strong className="text-ink">{STATUS[m.status]}.</strong> {m.location}. {m.schedule}
+      </p>
+      <Tabs.Root value={tab} onValueChange={(v) => setTab(String(v))} className="mt-2">
+        <Tabs.List className="relative flex gap-x-5 overflow-x-auto border-b-[1.5px] border-line sm:gap-x-8">
+          {tabs.map(([id, label]) => (
+            <Tabs.Tab key={id} value={id} className="min-h-12 shrink-0 text-lg font-semibold text-soft hover:text-ink data-[active]:text-deep focus-visible:-outline-offset-2">
+              {label}
+            </Tabs.Tab>
+          ))}
+          <Tabs.Indicator className="absolute bottom-0 left-0 h-1 w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)] rounded-t-full bg-brand transition-all duration-200 motion-reduce:transition-none" />
+        </Tabs.List>
+        <Tabs.Panel value="cost" keepMounted className="pt-4 outline-none">
+          <CostTab m={m} profile={profile} sales={sales} onSales={onSales} onAsk={() => setTab("ask")} />
+        </Tabs.Panel>
+        <Tabs.Panel value="rules" keepMounted className="pt-4 outline-none">
+          {m.statusNote && <p className="mb-3 max-w-[65ch]">{m.statusNote}</p>}
+          {m.rules.length ? (
+            <ul className="max-w-3xl divide-y divide-line">
+              {m.rules.map((r, i) => (
+                <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-6 py-3 text-lg">
+                  <span className="max-w-[58ch]">{r.text}</span>
+                  <Proof quote={r.quote} url={r.url} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>We found no published rules. Ask the organizer.</p>
+          )}
+        </Tabs.Panel>
+        <Tabs.Panel value="ask" keepMounted className="pt-4 outline-none">
+          <Ask m={m} profile={profile} />
+        </Tabs.Panel>
+        <Tabs.Panel value="apply" keepMounted className="pt-4 outline-none">
+          {m.status === "closed" ? (
+            <>
+              <p className="max-w-[60ch] text-lg">{m.statusNote ?? "Applications are closed."} Ask the organizer when the next one opens.</p>
+              <button type="button" className="btn btn-main mt-4" onClick={() => setTab("ask")}>Ask organizer</button>
+            </>
+          ) : m.form ? (
+            <Application m={m} profile={profile} />
+          ) : (
+            <>
+              <p className="max-w-[60ch] text-lg">This market takes applications on its own website. We cannot read its questions, so we cannot draft the answers.</p>
+              <a href={m.url} target="_blank" rel="noreferrer" className="btn btn-main mt-4">Open the application page</a>
+            </>
+          )}
+        </Tabs.Panel>
+      </Tabs.Root>
+    </div>
+  );
+}
+
+function CostTab({ m, profile, sales, onSales, onAsk }: Props & { onAsk: () => void }) {
   const min = daysFor(m);
   const [days, setDays] = useState(min);
   const [on, setOn] = useState<boolean[]>(() => m.costs.map((c) => isOn(c, profile)));
   const n = breakEven(m.costs.filter((_, i) => on[i]), days, profile);
 
+  if (!n.hasBooth)
+    return (
+      <>
+        <p className="max-w-[60ch] text-lg">This market does not publish its booth fee. We do not guess it, so there is no bill yet.</p>
+        <button type="button" className="btn btn-main mt-4" onClick={onAsk}>Ask organizer</button>
+      </>
+    );
+
+  const left = profit(sales, n, profile);
+  const max = Math.max(100, Math.ceil(((n.unitsPerDay ?? 0) * 1.25) / 10) * 10);
   return (
-    <section id={m.id} className="scroll-mt-4 border-t-[6px] border-ink pb-16 pt-5">
-      <h2 className="sign text-[clamp(2rem,5vw,3.25rem)]">{m.name}</h2>
-      <p className="mt-2 max-w-[75ch]">
-        <strong>{STATUS[m.status]}.</strong> {m.location}. {m.schedule}
-      </p>
-      {m.status !== "open" && m.statusNote && <p className="max-w-[75ch]">{m.statusNote}</p>}
-
-      <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-        <div>
-          {n.hasBooth ? (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-3">
-                <h3 className="text-xl font-bold">Your bill to start</h3>
-                <NumberField.Root value={days} min={min} max={60} onValueChange={(v) => setDays(v ?? min)}>
-                  <NumberField.Group className="flex items-center">
-                    <label htmlFor={`days-${m.id}`} className="mr-3">Market days</label>
-                    <NumberField.Decrement aria-label="One day less" className="size-11 border-2 border-ink text-xl font-bold hover:bg-sign disabled:opacity-30">−</NumberField.Decrement>
-                    <NumberField.Input id={`days-${m.id}`} className="h-11 w-12 border-y-2 border-ink text-center font-bold" />
-                    <NumberField.Increment aria-label="One day more" className="size-11 border-2 border-ink text-xl font-bold hover:bg-sign disabled:opacity-30">+</NumberField.Increment>
-                  </NumberField.Group>
-                </NumberField.Root>
+    <div className="grid gap-x-12 gap-y-8 xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+      <div>
+        <NumberField.Root value={days} min={min} max={60} onValueChange={(v) => setDays(v ?? min)} className="flex items-center justify-between gap-4">
+          <label htmlFor={`days-${m.id}`} className="min-w-0 font-medium">
+            Market days
+            {m.minDays && m.minDays.value > 1 && (
+              <span className="block text-[15px] font-normal text-soft">
+                New vendors must book at least {m.minDays.value}. <Proof quote={m.minDays.quote} url={m.minDays.url} />
+              </span>
+            )}
+          </label>
+          <NumberField.Group className="flex shrink-0 overflow-hidden rounded-[10px] border-[1.5px] border-ink">
+            <NumberField.Decrement aria-label="One day less" className="size-11 text-xl font-bold hover:bg-linen disabled:opacity-30">−</NumberField.Decrement>
+            <NumberField.Input id={`days-${m.id}`} className="h-11 w-12 text-center font-bold focus-visible:-outline-offset-2" />
+            <NumberField.Increment aria-label="One day more" className="size-11 text-xl font-bold hover:bg-linen disabled:opacity-30">+</NumberField.Increment>
+          </NumberField.Group>
+        </NumberField.Root>
+        <ul className="mt-2 border-b-[1.5px] border-ink pb-2">
+          {m.costs.map((c, i) => (
+            <li key={i} className="py-1.5">
+              <div className="flex items-baseline gap-2">
+                <label className={`flex max-w-[78%] items-baseline gap-3 font-medium ${on[i] ? "" : "text-soft line-through"}`}>
+                  <Checkbox.Root
+                    checked={on[i]}
+                    onCheckedChange={(v) => setOn(on.map((x, j) => (j === i ? v : x)))}
+                    className="grid size-5 shrink-0 translate-y-1 place-items-center rounded-[5px] border-[1.5px] border-ink bg-white data-[checked]:border-deep data-[checked]:bg-deep"
+                  >
+                    <Checkbox.Indicator>
+                      <svg viewBox="0 0 12 12" className="size-3 fill-none stroke-white stroke-[2.5]" aria-hidden><path d="M1.5 6.5 4.5 9.5 10.5 2.5" /></svg>
+                    </Checkbox.Indicator>
+                  </Checkbox.Root>
+                  <span>{c.label}</span>
+                </label>
+                <span className="leader" aria-hidden />
+                <span className="num text-lg">{on[i] ? usd(costTotal(c, days)) : "$0"}</span>
               </div>
-              <ul className="py-2">
-                {m.costs.map((c, i) => (
-                  <li key={i} className="py-2">
-                    <div className="flex items-baseline gap-2">
-                      <label className={`flex max-w-[75%] items-baseline gap-3 ${on[i] ? "" : "text-soft line-through"}`}>
-                        <Checkbox.Root
-                          checked={on[i]}
-                          onCheckedChange={(v) => setOn(on.map((x, j) => (j === i ? v : x)))}
-                          className="grid size-5 shrink-0 translate-y-1 place-items-center border-2 border-ink bg-white data-[checked]:bg-ink"
-                        >
-                          <Checkbox.Indicator>
-                            <svg viewBox="0 0 12 12" className="size-3 fill-none stroke-white stroke-[2.5]" aria-hidden><path d="M1.5 6.5 4.5 9.5 10.5 2.5" /></svg>
-                          </Checkbox.Indicator>
-                        </Checkbox.Root>
-                        <span>{c.label}</span>
-                      </label>
-                      <span className="leader" aria-hidden />
-                      <span className="text-lg font-bold">{on[i] ? usd(costTotal(c, days)) : "$0"}</span>
-                    </div>
-                    <p className="pl-8 text-[15px] text-soft">
-                      {c.upTo ? "Up to " : ""}
-                      {usd(c.amount)}
-                      {c.per === "day" ? (days > 1 ? ` a day for ${days} days` : " a day") : " once"}. <Proof quote={c.quote} url={c.url} />
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <div className="flex items-end justify-between gap-4 border-t-2 border-ink pt-3">
-                <p className="text-xl font-bold">{n.hasUpTo ? "Total, at most" : "Total"}</p>
-                <p className={`sign text-6xl ${n.overBudget ? "text-price" : ""}`}>{usd(n.cash)}</p>
-              </div>
-              <p className="text-right">
-                {n.overBudget ? (
-                  <strong>{usd(n.cash - profile.budget)} more than your budget</strong>
-                ) : (
-                  <>{usd(profile.budget - n.cash)} left in your budget</>
-                )}
+              <p className="pl-8 text-[15px] text-soft">
+                {c.upTo ? "Up to " : ""}
+                {usd(c.amount)}
+                {c.per === "day" ? (days > 1 ? ` a day for ${days} days` : " a day") : " once"}. <Proof quote={c.quote} url={c.url} />
               </p>
-              {m.minDays && m.minDays.value > 1 && (
-                <p className="mt-4">
-                  New vendors must book at least <strong>{m.minDays.value} days</strong>. <Proof quote={m.minDays.quote} url={m.minDays.url} />
-                </p>
-              )}
-              <p className="mt-4 text-[15px] text-soft">Transport, insurance, stock and your time are not in this bill.</p>
-
-              <h3 className="mt-10 text-xl font-bold">
-                {n.units === null
-                  ? "You lose money on every sale at this price"
-                  : `Sell ${n.units.toLocaleString()} to break even${days > 1 ? `, about ${n.unitsPerDay} a day` : ""}`}
-              </h3>
-              <table className="mt-2 w-full">
-                <thead className="sr-only">
-                  <tr><th>Kind of day</th><th>Units sold each day</th><th>Money left</th></tr>
-                </thead>
-                <tbody>
-                  {(["slow", "normal", "good"] as const).map((k) => {
-                    const r = profit(sales[k], n, profile);
-                    return (
-                      <tr key={k} className="border-b border-line">
-                        <th scope="row" className="py-2 text-left font-normal">{k[0].toUpperCase() + k.slice(1)} days</th>
-                        <td className="py-2">{sales[k]} sold a day</td>
-                        <td className={`py-2 text-right text-lg font-bold ${r < 0 ? "text-price" : ""}`}>
-                          {r < 0 ? `Lose ${usd(-r)}` : `Keep ${usd(r)}`}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </>
-          ) : (
-            <>
-              <h3 className="text-xl font-bold">This market does not publish its booth fee</h3>
-              <p className="mt-2 max-w-[60ch]">We do not guess it, so there is no bill yet. Ask the organizer first.</p>
-            </>
-          )}
-        </div>
-
-        <div className="grid content-start gap-10">
-          {m.outdated.map((o, i) => (
-            <div key={i}>
-              <h3 className="text-xl font-bold">An old price is still online</h3>
-              <p className="mt-1">{o.what}</p>
-              <dl className="mt-2 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1">
-                <dt>Was</dt>
-                <dd><s className="decoration-price decoration-2">{o.oldValue}</s> <Proof {...o.old} /></dd>
-                <dt className="font-bold">Now</dt>
-                <dd><strong className="bg-sign px-1 text-xl">{o.newValue}</strong> <Proof {...o.current} /></dd>
-              </dl>
-            </div>
+            </li>
           ))}
-          {m.rules.length > 0 && (
-            <div>
-              <h3 className="text-xl font-bold">Rules that could surprise you</h3>
-              <ul className="mt-2">
-                {m.rules.map((r, i) => (
-                  <li key={i} className="border-b border-line py-2">
-                    {r.text} <Proof quote={r.quote} url={r.url} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <Ask m={m} profile={profile} />
+        </ul>
+        <div className="flex items-start justify-between gap-4 pt-3">
+          <p>
+            <strong className="text-lg">{n.hasUpTo ? "Cash to start, at most" : "Cash to start"}</strong>
+            <span className="block text-[15px] text-soft">Without transport, insurance, stock or your time</span>
+          </p>
+          <p className="text-right">
+            <span className={`num text-5xl ${n.overBudget ? "text-deep" : ""}`}>{usd(n.cash)}</span>
+            <span className="mt-1 block whitespace-nowrap text-[15px] font-semibold">
+              {n.overBudget ? `${usd(n.cash - profile.budget)} over budget` : `${usd(profile.budget - n.cash)} under budget`}
+            </span>
+          </p>
         </div>
       </div>
-      {m.form && m.status !== "closed" && <Application m={m} profile={profile} />}
-    </section>
+
+      <div className="grid content-start gap-7">
+        <div>
+          <p className="num text-4xl">{n.units === null ? "No break-even" : `Sell ${n.units.toLocaleString()}`}</p>
+          <p className="mt-1 text-lg">
+            {n.units === null ? "Each sale loses money at this price." : days > 1 ? `to break even, about ${n.unitsPerDay} a day` : "to break even in one day"}
+          </p>
+          {n.units !== null && (
+            <Slider.Root value={Math.min(sales, max)} min={0} max={max} onValueChange={(v) => onSales(Array.isArray(v) ? v[0] : (v as number))} className="mt-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <Slider.Label>If you sell <strong>{Math.min(sales, max)}</strong> a day</Slider.Label>
+                <span className={`num text-2xl ${left < 0 ? "text-deep" : ""}`} aria-live="polite">{left < 0 ? `You lose ${usd(-left)}` : `You keep ${usd(left)}`}</span>
+              </div>
+              <Slider.Control className="flex h-11 touch-none items-center">
+                <Slider.Track className="relative h-2.5 w-full rounded-full bg-line">
+                  <Slider.Indicator className="rounded-full bg-brand" />
+                  <span aria-hidden className="absolute -top-1.5 h-[22px] w-[3px] -translate-x-1/2 bg-ink" style={{ left: `${(100 * (n.unitsPerDay ?? 0)) / max}%` }} />
+                  <Slider.Thumb className="size-7 rounded-full border-[3px] border-brand bg-white shadow has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink" />
+                </Slider.Track>
+              </Slider.Control>
+              <p className="relative h-5 text-[15px] text-soft">
+                <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `clamp(3rem, ${(100 * (n.unitsPerDay ?? 0)) / max}%, calc(100% - 3rem))` }}>break-even</span>
+              </p>
+            </Slider.Root>
+          )}
+        </div>
+        {m.outdated.map((o, i) => (
+          <div key={i} className="rounded-xl bg-linen p-4">
+            <p className="font-semibold">An old price is still online: {o.what}</p>
+            <dl className="mt-2 grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1">
+              <dt>Was</dt>
+              <dd><s className="decoration-brand decoration-2">{o.oldValue}</s> <Proof {...o.old} /></dd>
+              <dt className="font-bold">Now</dt>
+              <dd><strong className="text-lg">{o.newValue}</strong> <Proof {...o.current} /></dd>
+            </dl>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -192,39 +235,42 @@ function Copy({ text, label = "Copy", plain }: { text: string; label?: string; p
 }
 
 function Ask({ m, profile }: { m: Market; profile: Profile }) {
-  if (!m.missing.length && !m.contact.email) return null;
   const message = `Hello,\n\nI run ${profile.business}. I sell: ${profile.product}. I would like to sell at ${m.name}. Before I apply, could you answer these questions?\n\n${m.missing.map((q, i) => `${i + 1}. ${q}`).join("\n")}\n\nThank you,\n${profile.business}`;
   return (
-    <div>
-      <h3 className="text-xl font-bold">Ask the organizer before you pay</h3>
-      <ol className="mt-2 list-decimal space-y-1 pl-5">
-        {m.missing.map((q) => (
-          <li key={q}>{q}</li>
-        ))}
-      </ol>
-      <p className="mt-4">
-        {m.contact.email || m.contact.phone ? (
-          <strong className="text-lg [overflow-wrap:anywhere]">{[m.contact.email, m.contact.phone].filter(Boolean).join(" or ")}</strong>
+    <div className="grid gap-x-12 gap-y-6 xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+      <div>
+        <p className="font-semibold">The organizer does not publish these answers. Ask before you pay.</p>
+        {m.missing.length ? (
+          <ol className="mt-2 list-decimal space-y-2 pl-6 text-lg">
+            {m.missing.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ol>
         ) : (
-          "We did not find an email address. Use the organizer’s page."
+          <p className="mt-2">We have no open questions for this market.</p>
         )}
-        <br />
-        <span className="text-[15px] text-soft">
+      </div>
+      <div className="rounded-xl bg-linen p-5">
+        <p>Contact</p>
+        <p className="text-xl font-bold [overflow-wrap:anywhere]">
+          {[m.contact.email, m.contact.phone].filter(Boolean).join(" or ") || "We did not find an email address"}
+        </p>
+        <p className="text-[15px] text-soft">
           Found on{" "}
           <a className="link" href={m.contact.source} target="_blank" rel="noreferrer">
             {host(m.contact.source) === "application form" ? "the application form" : host(m.contact.source)}
           </a>
-        </span>
-      </p>
-      <div className="mt-3 flex flex-wrap gap-3">
-        {m.contact.email ? (
-          <a className="btn btn-main" href={`mailto:${m.contact.email}?subject=${encodeURIComponent(`Vendor question: ${m.name}`)}&body=${encodeURIComponent(message)}`}>
-            Email these questions
-          </a>
-        ) : (
-          <a className="btn btn-main" href={m.contact.url} target="_blank" rel="noreferrer">Open organizer’s page</a>
-        )}
-        <Copy text={message} label="Copy message" />
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {m.contact.email ? (
+            <a className="btn btn-main" href={`mailto:${m.contact.email}?subject=${encodeURIComponent(`Vendor question: ${m.name}`)}&body=${encodeURIComponent(message)}`}>
+              Email these questions
+            </a>
+          ) : (
+            <a className="btn btn-main" href={m.contact.url} target="_blank" rel="noreferrer">Open organizer’s page</a>
+          )}
+          <Copy text={message} label="Copy message" />
+        </div>
       </div>
     </div>
   );
@@ -258,8 +304,7 @@ function Application({ m, profile }: { m: Market; profile: Profile }) {
   const ready = draft?.answers.filter((a) => a.answer) ?? [];
   const yours = draft?.answers.filter((a) => !a.answer) ?? [];
   return (
-    <div className="mt-12 border-t-2 border-ink pt-4">
-      <h3 className="text-xl font-bold">Prepare your application</h3>
+    <div>
       <p className="max-w-[65ch]">
         The form asks {m.form!.questions.length} questions. Tell us your story, and we draft the answers that your facts support. You check them and send the form yourself.
       </p>
@@ -272,7 +317,7 @@ function Application({ m, profile }: { m: Market; profile: Profile }) {
         onChange={(e) => setStory(e.target.value)}
         rows={3}
         maxLength={2000}
-        className="mb-3 mt-2 block w-full max-w-3xl border-2 border-ink p-3"
+        className="mb-3 mt-2 block w-full max-w-3xl rounded-[10px] border-[1.5px] border-[#a9a69d] p-3 focus:outline-3 focus:outline-brand"
       />
       <div className="flex flex-wrap gap-3">
         <button type="button" onClick={run} disabled={busy} className="btn btn-main">
@@ -281,11 +326,11 @@ function Application({ m, profile }: { m: Market; profile: Profile }) {
         <a href={m.form!.url} target="_blank" rel="noreferrer" className="btn">Open the form</a>
       </div>
       <div aria-live="polite">
-        {error && <p className="mt-3 font-bold text-price">{error}</p>}
+        {error && <p className="mt-3 font-bold text-deep">{error}</p>}
         {draft && (
-          <div className="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+          <div className="mt-8 grid gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
             <div>
-              <h4 className="border-b-2 border-ink pb-2 font-bold">Ready to copy</h4>
+              <h4 className="border-b-[1.5px] border-ink pb-2 text-lg font-bold">Ready to copy</h4>
               {ready.map((a, i) => (
                 <div key={i} className="border-b border-line py-3">
                   <p className="text-[15px] text-soft">{a.question}</p>
@@ -299,7 +344,7 @@ function Application({ m, profile }: { m: Market; profile: Profile }) {
             </div>
             {yours.length > 0 && (
               <div>
-                <h4 className="border-b-2 border-ink pb-2 font-bold">Only you can answer these</h4>
+                <h4 className="border-b-[1.5px] border-ink pb-2 text-lg font-bold">Only you can answer these</h4>
                 <ul>
                   {yours.map((a, i) => (
                     <li key={i} className="border-b border-line py-2">

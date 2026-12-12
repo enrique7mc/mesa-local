@@ -1,4 +1,4 @@
-# Mesa Local
+# Local Table
 
 Find local markets in New York City, see the real cost of a booth, and know how many you must sell to break even.
 

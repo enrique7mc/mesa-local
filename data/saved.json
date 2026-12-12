@@ -7,8 +7,8 @@
    "schedule": "Saturday nights, 4PM - Midnight, April 17 to October 30, 2027 (tentative)",
    "url": "https://bit.ly/2027-QNM-Vendor",
    "status": "open",
-   "statusNote": "2027 vendor application is posted. 2027 fees are not final yet.",
-   "fit": "Good fit: a Queens market that takes retail food, and the $5 cookie price meets the price cap.",
+   "statusNote": "2027 vendor application is open. 2027 fees are not final.",
+   "fit": "Good fit: a Queens market with a retail food tent, and $5 cookies meet the price cap.",
    "minDays": {
     "value": 5,
     "quote": "There will be a FIVE-WEEK MINIMUM for new vendors.",
@@ -26,17 +26,17 @@
      "url": "https://bit.ly/2027-QNM-Vendor"
     },
     {
-     "label": "One table and one chair rental",
+     "label": "Table and chair rental",
      "kind": "equipment",
      "amount": 5,
      "per": "day",
      "upTo": false,
      "needed": true,
-     "quote": "$5 for one table and one chair",
+     "quote": "$5 for a table and a chair",
      "url": "https://bit.ly/2027-QNM-Vendor"
     },
     {
-     "label": "NYC Temporary Food Service Establishment permit",
+     "label": "TFSE permit",
      "kind": "food_permit",
      "amount": 70,
      "per": "once",
@@ -48,7 +48,7 @@
    ],
    "rules": [
     {
-     "text": "Food items have a general price cap of $5, with some $6 exceptions.",
+     "text": "Food items have a general price cap of $5.",
      "quote": "We have a general $5 maximum per item, with $6 limited exceptions.",
      "url": "https://queensnightmarket.com/join-us"
     },
@@ -58,18 +58,18 @@
      "url": "https://bit.ly/2027-QNM-Vendor"
     },
     {
-     "text": "Vendors are charged a parking fee per vehicle.",
-     "quote": "Vendors will be charged $10 (or less) parking fee per vehicle",
+     "text": "New vendors must commit to at least five weeks.",
+     "quote": "There will be a FIVE-WEEK MINIMUM for new vendors.",
      "url": "https://bit.ly/2027-QNM-Vendor"
     },
     {
-     "text": "A 10x10 tent is included, but tables and chairs are limited.",
-     "quote": "Every space rental will include an unbranded 10’ x 10’ tent.",
+     "text": "Vendors arriving late are turned away.",
+     "quote": "VENDORS ARRIVING LESS THAN 30 MINUTES BEFORE OPENING WILL NOT BE ALLOWED TO PARTICIPATE.",
      "url": "https://bit.ly/2027-QNM-Vendor"
     },
     {
-     "text": "Fees are not refundable, even in bad weather.",
-     "quote": "Fees are non-refundable.",
+     "text": "Products should tie to your cultural heritage.",
+     "quote": "1) relating your Menu, Goods, or Art to your cultural/ethnic background",
      "url": "https://bit.ly/2027-QNM-Vendor"
     }
    ],
@@ -89,10 +89,10 @@
     }
    ],
    "missing": [
-    "What is the final 2027 per-night fee for a retail food tent over five nights?",
-    "Does the application deadline or acceptance date fall before April 2027?",
-    "Is insurance required, and how much does the insurance waiver cost?",
-    "Is a TFSE permit needed for packaged cookies, or is a Home Processor registration enough?"
+    "What is the final 2027 retail food tent fee per night?",
+    "Is a TFSE permit required for packaged cookies, or is a Home Processor registration enough?",
+    "Are there insurance or deposit costs for new vendors?",
+    "When will you decide on 2027 acceptances?"
    ],
    "contact": {
     "email": "vendor@queensnightmarket.com",
@@ -276,16 +276,16 @@
   {
    "id": "m1",
    "name": "Grand Bazaar NYC",
-   "location": "Manhattan (Upper West Side school yard and cafeteria)",
-   "schedule": "Sundays and some Saturdays; winter dates January 10 to March 28, 2027",
+   "location": "Upper West Side, Manhattan",
+   "schedule": "Sundays, plus special holiday Saturdays",
    "url": "https://grandbazaarnyc.org/vendorstuff",
    "status": "closed",
-   "statusNote": "The Winter 2027 season application is closed. The waitlist is for approved vendors only.",
-   "fit": "Fits well: baked and packaged foods are allowed, even indoors, but new vendors cannot apply now.",
+   "statusNote": "Winter 2027 season application is closed. Waitlist is for approved vendors only.",
+   "fit": "Baked and packaged foods are allowed, but new vendors cannot apply now.",
    "minDays": null,
    "costs": [
     {
-     "label": "Indoor 6' cafeteria space",
+     "label": "Indoor 6' space",
      "kind": "booth",
      "amount": 85,
      "per": "day",
@@ -295,7 +295,7 @@
      "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
     },
     {
-     "label": "New vendor registration",
+     "label": "New Vendor Registration Fee",
      "kind": "registration",
      "amount": 50,
      "per": "once",
@@ -337,23 +337,23 @@
    ],
    "rules": [
     {
-     "text": "Only select packaged foods and baked goods are allowed indoors.",
+     "text": "Indoors, only select packaged foods and baked goods are allowed.",
      "quote": "Only select packaged foods and baked goods are permitted.",
      "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
     },
     {
-     "text": "Tables need a fabric tablecloth.",
-     "quote": "6’ Table  $15 ($13.78 + tax)  Must use fabric tablecloth.",
-     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+     "text": "Tables must have a fabric tablecloth.",
+     "quote": "Vendors must bring fabric tablecloth or you will be asked to rent one.",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/Rentals-Pricing-2026_2027-.pdf"
     },
     {
-     "text": "All reservations must be paid in full in advance and payments are final.",
-     "quote": "All reservations must be paid in full in advance to be con fi rmed.",
-     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
-    },
-    {
-     "text": "A no-show costs a penalty on top of the lost fee.",
+     "text": "No-shows pay a penalty and lose the fee.",
      "quote": "$100 (In addition to forfeited space payment, booking penalty, and vendor review)",
+     "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
+    },
+    {
+     "text": "Leaving after 7PM costs a fee.",
+     "quote": "LATE DEPARTURES (After 7PM)",
      "url": "https://grandbazaarnyc.org/wp-content/uploads/2026/07/GBNYC-Pricing-2026-2027-2.pdf"
     }
    ],
@@ -375,7 +375,7 @@
    "missing": [
     "When does the next season application open for new vendors?",
     "Do packaged cookies need a TFSE permit here?",
-    "Is insurance required for indoor vendors?"
+    "What insurance is required?"
    ],
    "contact": {
     "email": "vendor@grandbazaarnyc.org",
@@ -387,13 +387,13 @@
   },
   {
    "id": "m2",
-   "name": "We Eat Here markets (Bronx Night Market, Brooklyn Eats Here, Harlem Summer Nights, Latin Food Fest)",
-   "location": "Bronx, Brooklyn (Industry City), Harlem",
-   "schedule": "14 dates, May 8 to Oct 9, 2027",
+   "name": "Bronx Night Market",
+   "location": "Grand Concourse & 161st Street, The Bronx",
+   "schedule": "Sat, May 8 and Sat, Oct 9, 2027",
    "url": "https://weeathere.com/vendors/apply?market=BNM",
    "status": "open",
-   "statusNote": "2027 vendor application is open.",
-   "fit": "Packaged food is allowed, but $350 plus $150 marketing per date is over the $300 budget.",
+   "statusNote": "2027 application is open for all We Eat Here markets.",
+   "fit": "Packaged food is allowed, but fees exceed the $300 budget.",
    "minDays": null,
    "costs": [
     {
@@ -427,7 +427,7 @@
      "url": "https://weeathere.com/vendors/apply?market=BNM"
     },
     {
-     "label": "NYC Temporary Food Service Establishment permit",
+     "label": "TFSE permit",
      "kind": "food_permit",
      "amount": 70,
      "per": "once",
@@ -439,30 +439,31 @@
    ],
    "rules": [
     {
-     "text": "Packaged food counts as food and needs NYC Health permits.",
-     "quote": "Anything eaten or drunk on site, including packaged food. Needs NYC Health permits.",
+     "text": "Packaged food needs NYC Health permits; TFSE is due 35 days before.",
+     "quote": "your TFSE permit (the Health Department permit for the market) is due 35 days before your first date",
      "url": "https://weeathere.com/vendors/apply?market=BNM"
     },
     {
-     "text": "Vendors bring their own tent, tables, chairs and 25 lb weights.",
+     "text": "You must bring your own tent, tables, chairs and 25 lb weights.",
      "quote": "tent, tables, chairs, 25 lb weights on every tent leg",
      "url": "https://weeathere.com/vendors/apply?market=BNM"
     },
     {
-     "text": "Every booth needs an FDNY-tagged ABC fire extinguisher.",
-     "quote": "Fire extinguishers, serviced in the last 12 months",
+     "text": "Every booth needs a serviced ABC fire extinguisher.",
+     "quote": "serviced in the last 12 months by an FDNY-approved company",
      "url": "https://weeathere.com/vendors/apply?market=BNM"
     },
     {
-     "text": "TFSE permit is due 35 days before the first date.",
-     "quote": "due 35 days before your first date",
+     "text": "Application, marketing fee and reservation are never refunded.",
+     "quote": "the application fee and the $300 reservation are never refunded",
      "url": "https://weeathere.com/vendors/apply?market=BNM"
     }
    ],
    "outdated": [],
    "missing": [
     "What insurance coverage amount is required?",
-    "What is the cost if I bring no tent?"
+    "What is the load-in window?",
+    "How many vendors sell baked goods?"
    ],
    "contact": {
     "email": "info@weeathere.com",
@@ -473,6 +474,6 @@
    "form": null
   }
  ],
- "checkedAt": "2026-12-12T19:03:10.430Z",
+ "checkedAt": "2026-12-12T19:11:22.624Z",
  "pagesRead": 18
 }
