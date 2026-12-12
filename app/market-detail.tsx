@@ -153,6 +153,20 @@ export function MarketDetail({ m, profile, sales }: { m: Market; profile: Profil
   );
 }
 
+/** navigator.clipboard needs HTTPS or localhost. Fall back for plain HTTP, such as a Tailscale address. */
+async function copyText(text: string) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  const t = document.createElement("textarea");
+  t.value = text;
+  t.style.position = "fixed";
+  t.style.opacity = "0";
+  document.body.append(t);
+  t.select();
+  const ok = document.execCommand("copy");
+  t.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
 function Copy({ text, label = "Copy", plain }: { text: string; label?: string; plain?: boolean }) {
   const [state, setState] = useState("");
   const done = (s: string) => {
@@ -164,7 +178,7 @@ function Copy({ text, label = "Copy", plain }: { text: string; label?: string; p
       type="button"
       onClick={async () => {
         try {
-          await navigator.clipboard.writeText(text);
+          await copyText(text);
           done("Copied");
         } catch {
           done("Copy failed");
