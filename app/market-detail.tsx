@@ -15,8 +15,9 @@ export const usd = (n: number) =>
 export const STATUS = { open: "Taking applications", closed: "Closed for now", unknown: "Ask if it is open" };
 
 type Props = { m: Market; profile: Profile; mix: number; sales: number; onSales: (n: number) => void };
+type WatchProps = { watching: boolean; onWatch: (on: boolean) => void };
 
-export function MarketDetail({ m, profile, mix, sales, onSales }: Props) {
+export function MarketDetail({ m, profile, mix, sales, onSales, watching, onWatch }: Props & WatchProps) {
   const [tab, setTab] = useState("cost");
   const tabs = [
     ["cost", "Cost"],
@@ -30,6 +31,7 @@ export function MarketDetail({ m, profile, mix, sales, onSales }: Props) {
       <p className="mt-1 text-soft">
         <strong className="text-ink">{STATUS[m.status]}.</strong> {m.location}. {m.schedule}
       </p>
+      {m.status === "closed" && <Watch m={m} watching={watching} onWatch={onWatch} />}
       <Tabs.Root value={tab} onValueChange={(v) => setTab(String(v))} className="mt-2">
         <Tabs.List className="relative flex gap-x-5 overflow-x-auto border-b-[1.5px] border-line sm:gap-x-8">
           {tabs.map(([id, label]) => (
@@ -76,6 +78,39 @@ export function MarketDetail({ m, profile, mix, sales, onSales }: Props) {
           )}
         </Tabs.Panel>
       </Tabs.Root>
+    </div>
+  );
+}
+
+/** Mock: no monitor runs and no alert is sent. The planned version re-reads the organizer's page with Tavily on a schedule. */
+function Watch({ m, watching, onWatch }: { m: Market } & WatchProps) {
+  const [sample, setSample] = useState(false);
+  if (!watching)
+    return (
+      <button type="button" className="btn btn-main mt-4" onClick={() => onWatch(true)}>
+        Notify me when it opens
+      </button>
+    );
+  return (
+    <div className="mt-4 max-w-3xl rounded-2xl bg-sky p-5">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <p role="status" className="text-lg font-bold [overflow-wrap:anywhere]">Watching {host(m.url)} with Tavily</p>
+          <p>You get an alert when applications open, or when fees or dates change.</p>
+          <p className="text-[15px] text-soft">Preview feature. Alerts are not sent yet.</p>
+        </div>
+        <button type="button" className="btn" onClick={() => onWatch(false)}>Stop watching</button>
+      </div>
+      <button type="button" aria-expanded={sample} className="link mt-2 min-h-11 font-semibold" onClick={() => setSample(!sample)}>
+        {sample ? "Hide the sample alert" : "See a sample alert"}
+      </button>
+      {sample && (
+        <div className="border-t border-ink/20 pt-3">
+          <p className="text-[15px] text-soft">Sample, not a real alert</p>
+          <p className="text-lg font-bold">{m.name} is taking applications</p>
+          <p>The organizer’s page changed. Check the new fees and dates, then draft your application.</p>
+        </div>
+      )}
     </div>
   );
 }

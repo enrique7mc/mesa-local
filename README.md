@@ -14,6 +14,10 @@ Built at the Claude Community x Tavily Build Day, New York, December 12, 2026. T
 5. Code calculates the break-even. Claude does not do the math.
 6. Claude drafts answers to the application form from the owner's own facts.
 
+## Preview feature
+
+"Notify me when it opens" on closed markets is a mock. It shows the planned flow. No monitor runs, and no alert is sent.
+
 ## Run
 
 Set `TAVILY_API_KEY` and `ANTHROPIC_API_KEY` in your local Next.js environment file. Then run:

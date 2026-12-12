@@ -36,6 +36,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<{ result: Result; profile: Profile; key: number } | null>(null);
   const [sales, setSales] = useState(30);
+  const [watched, setWatched] = useState<string[]>([]); // Market names: ids can change between searches.
   const panel = useRef<HTMLDivElement>(null);
 
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -154,7 +155,7 @@ export default function Home() {
                   >
                     <span>
                       <span className="block font-display text-lg font-bold leading-snug">{m.name}</span>
-                      <span className="block text-[15px] leading-snug">{STATUS[m.status]}</span>
+                      <span className="block text-[15px] leading-snug">{STATUS[m.status]}{m.status === "closed" && watched.includes(m.name) ? ", watching" : ""}</span>
                     </span>
                     <span className="text-right">
                       <span className="num block text-3xl">{n.hasBooth ? usd(n.cash) : "Ask"}</span>
@@ -168,7 +169,7 @@ export default function Home() {
             <div className="min-w-0 lg:row-span-2">
               {ranked.map((m) => (
                 <Tabs.Panel key={m.id} value={m.id} keepMounted className="outline-none">
-                  <MarketDetail m={m} profile={p} mix={items.length} sales={sales} onSales={setSales} />
+                  <MarketDetail m={m} profile={p} mix={items.length} sales={sales} onSales={setSales} watching={watched.includes(m.name)} onWatch={(on) => setWatched((w) => (on ? [...w, m.name] : w.filter((x) => x !== m.name)))} />
                 </Tabs.Panel>
               ))}
             </div>
