@@ -14,7 +14,7 @@ const RULES = `You help a small business owner in New York City compare places t
 
 Markets
 - Return up to 4 markets where this product could be sold in New York City, best fit first. Include a market whose application has closed if a searcher could mistake it for open, with status "closed".
-- Merge pages about the same market into one entry.
+- Merge pages about the same market into one entry. name is the short name that a local would use, without a list in parentheses.
 - A market's status is "open" only if a page shows a current or upcoming season that accepts vendors.
 
 Costs

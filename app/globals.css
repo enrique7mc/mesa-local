@@ -1,42 +1,40 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-bricolage);
-  --font-sans: var(--font-figtree);
-  --color-ground: #eef3ef;
-  --color-paper: #ffffff;
-  --color-ink: #14261d;
-  --color-soft: #52655b;
-  --color-line: #cfdad2;
-  --color-leaf: #17694a;
-  --color-tomato: #c53a22;
-  --color-corn: #ffd25e;
+  --font-sans: var(--font-archivo);
+  --color-ink: #111111;
+  --color-soft: #4a4a4a;
+  --color-line: #c9c9c9;
+  --color-sign: #ffdf1b;
+  --color-price: #c8102e;
 }
 
 body {
-  background: var(--color-ground);
+  background: #fff;
   color: var(--color-ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  line-height: 1.45;
 }
 
-h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
 
-:focus-visible { outline: 3px solid var(--color-corn); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+/* Lettering of a grocery price sign */
+.sign { font-stretch: 72%; font-weight: 850; line-height: 0.95; letter-spacing: -0.01em; }
 
-button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+button, summary, label:has(input[type="checkbox"]) { cursor: pointer; }
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link:hover { text-decoration-thickness: 3px; }
 
-/* Booth awning on top of each market card */
-.awning {
-  --stripe: var(--color-leaf);
-  height: 22px;
-  background: repeating-linear-gradient(90deg, var(--stripe) 0 24px, #fff 24px 48px);
-  -webkit-mask: radial-gradient(circle at 12px 10px, #000 12px, transparent 12.5px) 0 0 / 24px 22px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 10px no-repeat;
-  mask: radial-gradient(circle at 12px 10px, #000 12px, transparent 12.5px) 0 0 / 24px 22px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 10px no-repeat;
-}
-.awning[data-state="over"] { --stripe: var(--color-tomato); }
-.awning[data-state="closed"] { --stripe: #94a39a; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--color-ink); font-weight: 700; }
+.btn:hover { background: var(--color-sign); color: var(--color-ink); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-main { background: var(--color-ink); color: #fff; }
 
-@keyframes pulse-dot { 50% { opacity: 0.25; } }
-.working { animation: pulse-dot 1.1s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .working { animation: none; } }
+.field { width: 100%; height: 44px; border: 0; border-bottom: 2px solid var(--color-ink); background: transparent; padding: 0; font-size: 20px; font-weight: 600; border-radius: 0; }
+.field:focus { outline: none; background: var(--color-sign); box-shadow: 0 0 0 6px var(--color-sign); }
+
+/* Dotted leaders between an item and its price, as on a bill */
+.leader { flex: 1; min-width: 16px; border-bottom: 2px dotted #8a8a8a; transform: translateY(-5px); }
