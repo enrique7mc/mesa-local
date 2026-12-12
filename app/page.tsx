@@ -130,23 +130,14 @@ export default function Home() {
     const p = view.profile;
     return (
       <>
-        <header className="border-b border-line">
+        <header className="bg-header text-white">
           <div className="mx-auto flex h-[72px] max-w-[1320px] items-center px-4 sm:px-8">
-            <Logo />
+            <Logo flip />
           </div>
         </header>
-        <main className="mx-auto max-w-[1320px] px-4 pb-12 pt-5 sm:px-8">
-          <section aria-label="Your business" className="flex flex-col items-start justify-between gap-x-8 gap-y-3 rounded-2xl bg-linen px-5 py-3 sm:flex-row sm:items-center">
-            <dl className="flex min-w-0 flex-wrap gap-x-10 gap-y-2 lg:flex-nowrap">
-              <Fact label="Business">{p.business}</Fact>
-              <Fact label={items.length > 1 ? "Products" : "Product"}>{items.map((i) => `${i.name} ${usd(Number(i.price))}`).join(", ")}</Fact>
-              <Fact label="Area">{p.area}</Fact>
-              <Fact label="Budget">{usd(p.budget)}</Fact>
-            </dl>
-            <button type="button" onClick={() => setView(null)} className="btn shrink-0">Change</button>
-          </section>
-          {notice && <p role="status" className="mt-3">{notice}</p>}
-          <Tabs.Root key={view.key} defaultValue={ranked[0]?.id} orientation="vertical" className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[372px_minmax(0,1fr)]">
+        <main className="mx-auto max-w-[1320px] px-4 pb-12 pt-8 sm:px-8">
+          {notice && <p role="status" className="mb-6">{notice}</p>}
+          <Tabs.Root key={view.key} defaultValue={ranked[0]?.id} orientation="vertical" className="grid gap-x-12 gap-y-8 lg:grid-cols-[372px_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
             <div>
               <h1 className="text-[28px] font-bold leading-[1.1] tracking-tight">Popular and upcoming markets</h1>
               <p className="mb-4 mt-1.5 text-[15px] text-soft">
@@ -159,7 +150,7 @@ export default function Home() {
                   <Tabs.Tab
                     key={m.id}
                     value={m.id}
-                    className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-4 rounded-2xl border border-line px-4 py-3.5 text-left transition-colors hover:border-ink data-[active]:border-[#cb3f17] data-[active]:bg-[#cb3f17] data-[active]:text-white"
+                    className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-4 rounded-2xl border border-line px-4 py-3.5 text-left transition-colors hover:border-ink data-[active]:border-sea data-[active]:bg-sea data-[active]:text-white"
                   >
                     <span>
                       <span className="block font-display text-lg font-bold leading-snug">{m.name}</span>
@@ -174,13 +165,31 @@ export default function Home() {
               })}
             </Tabs.List>
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 lg:row-span-2">
               {ranked.map((m) => (
                 <Tabs.Panel key={m.id} value={m.id} keepMounted className="outline-none">
                   <MarketDetail m={m} profile={p} mix={items.length} sales={sales} onSales={setSales} />
                 </Tabs.Panel>
               ))}
             </div>
+            <section aria-label="Your business" className="self-start rounded-2xl bg-butter p-5">
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="min-w-0 text-[22px] font-bold leading-tight [overflow-wrap:anywhere]">{p.business}</h2>
+                <button type="button" onClick={() => setView(null)} className="btn shrink-0">Change</button>
+              </div>
+              <ul className="mt-3 border-y border-ink/20 py-2">
+                {items.map((i) => (
+                  <li key={i.id} className="flex justify-between gap-4 py-1">
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{i.name}</span>
+                    <span className="font-semibold">{usd(Number(i.price))}</span>
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-3 grid grid-cols-2 gap-4">
+                <Fact label="Area">{p.area}</Fact>
+                <Fact label="Budget">{usd(p.budget)}</Fact>
+              </dl>
+            </section>
           </Tabs.Root>
         </main>
       </>
@@ -270,7 +279,7 @@ export default function Home() {
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-[15px] leading-tight text-soft">{label}</dt>
+      <dt className="text-[15px] leading-tight">{label}</dt>
       <dd className="font-semibold">{children}</dd>
     </div>
   );

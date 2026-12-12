@@ -33,11 +33,11 @@ export function MarketDetail({ m, profile, mix, sales, onSales }: Props) {
       <Tabs.Root value={tab} onValueChange={(v) => setTab(String(v))} className="mt-2">
         <Tabs.List className="relative flex gap-x-5 overflow-x-auto border-b-[1.5px] border-line sm:gap-x-8">
           {tabs.map(([id, label]) => (
-            <Tabs.Tab key={id} value={id} className="min-h-12 shrink-0 text-lg font-semibold text-soft hover:text-ink data-[active]:text-deep focus-visible:-outline-offset-2">
+            <Tabs.Tab key={id} value={id} className="min-h-12 shrink-0 text-lg font-semibold text-soft hover:text-ink data-[active]:text-sea focus-visible:-outline-offset-2">
               {label}
             </Tabs.Tab>
           ))}
-          <Tabs.Indicator className="absolute bottom-0 left-0 h-1 w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)] rounded-t-full bg-brand transition-all duration-200 motion-reduce:transition-none" />
+          <Tabs.Indicator className="absolute bottom-0 left-0 h-1 w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)] rounded-t-full bg-sea transition-all duration-200 motion-reduce:transition-none" />
         </Tabs.List>
         <Tabs.Panel value="cost" keepMounted className="pt-4 outline-none">
           <CostTab m={m} profile={profile} mix={mix} sales={sales} onSales={onSales} onAsk={() => setTab("ask")} />
@@ -155,8 +155,8 @@ function CostTab({ m, profile, mix, sales, onSales, onAsk }: Props & { onAsk: ()
         </div>
       </div>
 
-      <div className="grid content-start gap-7">
-        <div>
+      <div className="grid content-start gap-5">
+        <div className="rounded-2xl bg-sky p-5">
           <p className="num text-4xl">{n.units === null ? "No break-even" : `Sell ${n.units.toLocaleString()}`}</p>
           <p className="mt-1 text-lg">
             {n.units === null ? "Each sale loses money at this price." : days > 1 ? `to break even, about ${n.unitsPerDay} a day` : "to break even in one day"}
@@ -164,12 +164,12 @@ function CostTab({ m, profile, mix, sales, onSales, onAsk }: Props & { onAsk: ()
           {mix > 1 && <p className="text-[15px] text-soft">Based on selling the same number of each of your {mix} products</p>}
           {n.units !== null && (
             <Slider.Root value={Math.min(sales, max)} min={0} max={max} onValueChange={(v) => onSales(Array.isArray(v) ? v[0] : (v as number))} className="mt-5">
-              <div className="flex items-baseline justify-between gap-4">
+              <div>
                 <Slider.Label>If you sell <strong>{Math.min(sales, max)}</strong> a day</Slider.Label>
-                <span className={`num text-2xl ${left < 0 ? "text-loss" : "text-gain"}`} aria-live="polite">{left < 0 ? `You lose ${usd(-left)}` : `You keep ${usd(left)}`}</span>
+                <span className={`num mt-1 block text-3xl ${left < 0 ? "text-loss" : "text-gain"}`} aria-live="polite">{left < 0 ? `You lose ${usd(-left)}` : `You keep ${usd(left)}`}</span>
               </div>
               <Slider.Control className="flex h-11 touch-none items-center">
-                <Slider.Track className="relative h-2.5 w-full rounded-full bg-line">
+                <Slider.Track className="relative h-2.5 w-full rounded-full bg-white">
                   <Slider.Indicator className={`rounded-full ${left < 0 ? "bg-loss" : "bg-gain"}`} />
                   <span aria-hidden className="absolute -top-1.5 h-[22px] w-[3px] -translate-x-1/2 bg-ink" style={{ left: `${(100 * (n.unitsPerDay ?? 0)) / max}%` }} />
                   <Slider.Thumb className={`size-7 rounded-full border-[3px] ${left < 0 ? "border-loss" : "border-gain"} bg-white shadow has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink`} />
@@ -182,7 +182,7 @@ function CostTab({ m, profile, mix, sales, onSales, onAsk }: Props & { onAsk: ()
           )}
         </div>
         {m.outdated.map((o, i) => (
-          <div key={i} className="rounded-xl bg-linen p-4">
+          <div key={i} className="rounded-2xl bg-butter p-5">
             <p className="font-semibold">An old price is still online: {o.what}</p>
             <dl className="mt-2 grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1">
               <dt>Was</dt>
@@ -251,7 +251,7 @@ function Ask({ m, profile }: { m: Market; profile: Profile }) {
           <p className="mt-2">We have no open questions for this market.</p>
         )}
       </div>
-      <div className="rounded-xl bg-linen p-5">
+      <div className="rounded-2xl bg-sky p-5">
         <p>Contact</p>
         <p className="text-xl font-bold [overflow-wrap:anywhere]">
           {[m.contact.email, m.contact.phone].filter(Boolean).join(" or ") || "We did not find an email address"}
