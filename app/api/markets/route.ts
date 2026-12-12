@@ -2,6 +2,7 @@ import { Profile, type StreamEvent } from "@/lib/contract";
 import { extractMarkets } from "@/lib/claude";
 import { findPages, permitPage, readLinked, readPages } from "@/lib/search";
 import { verify } from "@/lib/verify";
+import { claimRun } from "@/lib/limit";
 
 export const maxDuration = 120;
 
@@ -9,6 +10,7 @@ export async function POST(req: Request) {
   const parsed = Profile.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Check the form values" }, { status: 400 });
   const profile = parsed.data;
+  if (!(await claimRun("search"))) return Response.json({ error: "The live searches for this demo are finished." }, { status: 429 });
   const enc = new TextEncoder();
 
   const stream = new ReadableStream({

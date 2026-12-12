@@ -18,6 +18,10 @@ Built at the Claude Community x Tavily Build Day, New York, December 12, 2026. T
 
 "Notify me when it opens" on closed markets is a mock. It shows the planned flow. No monitor runs, and no alert is sent.
 
+## Live run limit
+
+On Vercel, the site allows 10 live searches, 10 drafts and 10 uploads in total. Then it shows saved results. `LIVE_RUN_LIMIT` changes the number. `/api/runs` shows how many are used. The slots are files in a private Vercel Blob store, below `runs/`.
+
 ## Run
 
 Set `TAVILY_API_KEY` and `ANTHROPIC_API_KEY` in your local Next.js environment file. Then run:

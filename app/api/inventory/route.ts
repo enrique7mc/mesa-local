@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { readInventory } from "@/lib/claude";
+import { claimRun } from "@/lib/limit";
 
 export const maxDuration = 60;
 
@@ -12,6 +13,7 @@ const Body = z.discriminatedUnion("kind", [
 export async function POST(req: Request) {
   const body = Body.safeParse(await req.json().catch(() => null));
   if (!body.success) return Response.json({ error: "This file is too large or cannot be read. Use a CSV, PDF or photo under 3 MB." }, { status: 400 });
+  if (!(await claimRun("upload"))) return Response.json({ error: "The live uploads for this demo are finished. Type your products in the table." }, { status: 429 });
   try {
     return Response.json(await readInventory(body.data));
   } catch (e) {

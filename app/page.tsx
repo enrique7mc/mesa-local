@@ -93,6 +93,7 @@ export default function Home() {
     let done = false;
     try {
       const res = await fetch("/api/markets", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile()) });
+      if (res.status === 429) throw new Error((await res.json()).error);
       if (!res.ok || !res.body) throw new Error("The search did not start.");
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let buf = "";

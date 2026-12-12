@@ -7,6 +7,7 @@ import { Slider } from "@base-ui/react/slider";
 import { Tabs } from "@base-ui/react/tabs";
 import type { Draft, Market, Profile } from "@/lib/contract";
 import { breakEven, costTotal, daysFor, isOn, profit } from "@/lib/math";
+import savedDraft from "@/data/saved-draft.json";
 import { host, Proof } from "./proof";
 
 export const usd = (n: number) =>
@@ -320,6 +321,7 @@ function Ask({ m, profile }: { m: Market; profile: Profile }) {
 function Application({ m, profile }: { m: Market; profile: Profile }) {
   const [story, setStory] = useState("");
   const [draft, setDraft] = useState<Draft | null>(null);
+  const [example, setExample] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -333,8 +335,14 @@ function Application({ m, profile }: { m: Market; profile: Profile }) {
         body: JSON.stringify({ profile, market: m, story }),
       });
       const body = await res.json();
+      if (res.status === 429 && m.name === "Queens Night Market") {
+        setDraft(savedDraft as Draft);
+        setExample(true);
+        return;
+      }
       if (!res.ok) throw new Error(body.error);
       setDraft(body);
+      setExample(false);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not draft the answers. Try again.");
     } finally {
@@ -368,6 +376,7 @@ function Application({ m, profile }: { m: Market; profile: Profile }) {
       </div>
       <div aria-live="polite">
         {error && <p className="mt-3 font-bold text-deep">{error}</p>}
+        {example && <p className="mt-3 font-semibold">The live drafts for this demo are finished. This is a saved example for Nina’s Cookies, not your answers.</p>}
         {draft && (
           <div className="mt-8 grid gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
             <div>

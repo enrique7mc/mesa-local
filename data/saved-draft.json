@@ -1,0 +1,109 @@
+{
+ "answers": [
+  {
+   "question": "Name",
+   "answer": null,
+   "needsOwner": "Your full name."
+  },
+  {
+   "question": "Business Name",
+   "answer": "Nina’s Cookies",
+   "needsOwner": null
+  },
+  {
+   "question": "Primary Phone Number",
+   "answer": null,
+   "needsOwner": "Your primary phone number."
+  },
+  {
+   "question": "Secondary Phone Number",
+   "answer": null,
+   "needsOwner": "A secondary phone number, if you have one."
+  },
+  {
+   "question": "Email Address",
+   "answer": null,
+   "needsOwner": "Your email address."
+  },
+  {
+   "question": "Website // Social Media (if none, respond N/A)",
+   "answer": null,
+   "needsOwner": "Your website or social media handles, or confirm N/A."
+  },
+  {
+   "question": "Business Address",
+   "answer": null,
+   "needsOwner": "Your business address."
+  },
+  {
+   "question": "Description of Menu Items, Products, or Services",
+   "answer": "I sell packaged cookies baked from my grandmother’s recipes, made right here in Queens.",
+   "needsOwner": "Optionally, the specific cookie varieties you plan to sell."
+  },
+  {
+   "question": "Price of Goods",
+   "answer": "Packaged cookies: $5 each.",
+   "needsOwner": null
+  },
+  {
+   "question": "Please Click on the Dates You Would Like to Participate from the Following",
+   "answer": null,
+   "needsOwner": "Choose at least five dates you can commit to (five-week minimum for new vendors)."
+  },
+  {
+   "question": "Do you have a NYS Certificate of Authority?",
+   "answer": null,
+   "needsOwner": "Whether you have a NYS Certificate of Authority, or will have one by the event."
+  },
+  {
+   "question": "Do you have a Food Service Establishment Permit (FSE) or a Temporary Food Service Establishment Permit (TFSE) if you are serving food?",
+   "answer": "No",
+   "needsOwner": null
+  },
+  {
+   "question": "Do you have a Food Protection Certificate if you are serving food?",
+   "answer": null,
+   "needsOwner": "Whether you hold a Food Protection Certificate."
+  },
+  {
+   "question": "Does your business have insurance?",
+   "answer": null,
+   "needsOwner": "Whether your business has insurance."
+  },
+  {
+   "question": "Provide a few sentences 1) relating your Menu, Goods, or Art to your cultural/ethnic background or heritage and 2) explaining why you would like to participate at the Night Market.",
+   "answer": "My cookies come from my grandmother’s recipes, and I bake them here in Queens. I grew up going to the Queens Night Market, so it has always felt like home. Having my first booth there would mean sharing my family’s recipes with the community that shaped me.",
+   "needsOwner": "Optionally, your grandmother’s cultural background and what the recipes reflect, if you want to share it."
+  },
+  {
+   "question": "List any equipment needed on-site. Tents will be provided for all vendors. A limited number of tables and chairs will be available for rent -- $5 for one table and one chair. Access to electrical outlets on-site will incur a surcharge.",
+   "answer": null,
+   "needsOwner": "The equipment you need, such as tables, chairs or electricity, with electrical specifications if needed."
+  },
+  {
+   "question": "Type of Vendor Space and Additional Amenities",
+   "answer": null,
+   "needsOwner": "Which tent type fits your packaged cookies (e.g., Retail Food), plus whether you need electrical outlets."
+  },
+  {
+   "question": "Are you a first-time or very early-stage entrepreneur? Meaning, if accepted, Queens Night Market would be your first business project?",
+   "answer": "Yes",
+   "needsOwner": null
+  },
+  {
+   "question": "If you answered YES to the previous question (ie, you are a first-time entrepreneur), would you be interested in joining a free year-long entrepreneurship training program (meeting about once a month) for new Queens Night Market vendors?",
+   "answer": null,
+   "needsOwner": "Whether you want to join the free training program."
+  },
+  {
+   "question": "Preferred method of payment",
+   "answer": null,
+   "needsOwner": "Your preferred payment method."
+  },
+  {
+   "question": "Vendor has read the Vendor and Space Rental Guidelines",
+   "answer": null,
+   "needsOwner": "Read the Vendor and Space Rental Guidelines, then check this box yourself."
+  }
+ ]
+}
